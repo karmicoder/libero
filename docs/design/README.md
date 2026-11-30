@@ -11,15 +11,17 @@ canvas as the design reference.
   (the index: page, artboard position and size, notes) and `_runtime/` (the
   scripts that let the artboards render in a browser).
 
-Artboards are named `<Screen><Theme>.dc.html` and come in Dark/Light pairs, e.g.
-`FootballDark.dc.html` and `SemioticsKitLight.dc.html`. `canvas.json` is the
-authoritative list — read it rather than guessing from filenames.
+Artboards are named `<Screen><Variant><Theme>.dc.html`, where the variant is
+optional, and come in Dark/Light pairs, e.g. `FootballDark.dc.html` and
+`SemioticsKitLight.dc.html`. `canvas.json` is the authoritative list — read it
+rather than guessing from filenames.
 
 ## Conventions
 
 - **Don't hand-edit the artboards.** Re-export from the design tool and replace
   the directory wholesale. Keep the filenames normalized to
-  `<Screen><Theme>.dc.html`, and update `canvas.json` so the index stays in sync.
+  `<Screen><Variant><Theme>.dc.html`, and update `canvas.json` so the index stays
+  in sync.
 - **Reference material, not runtime assets.** Anything the app loads belongs in
   `public/`. Shipped values live in `src/styles/tokens.css`, and the rules live
   in [`docs/design-language.md`](../design-language.md).
