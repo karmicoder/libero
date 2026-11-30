@@ -4,7 +4,7 @@ Libero's visual and interaction rules. Tokens live in `src/styles/tokens.css`; t
 
 ## Motion
 
-Seeded from the Libero Scoreboard design canvas (Volleyball page): <https://claude.ai/artifact/FkDq4wb6biKzZRSYZP3ceU>. Access to the canvas is restricted to contributors, so the values that matter are restated here and this document stands alone. The numbers are a **starting scale to tune**, not a final spec: each is one token, so retuning is a one-line edit in `tokens.css`.
+Seeded from the Libero Scoreboard design canvas (Volleyball page), which is exported to [`docs/design/`](design/). The values that matter are restated here, and this document stands alone. The numbers are a **starting scale to tune**, not a final spec: each is one token, so retuning is a one-line edit in `tokens.css`.
 
 ### Purpose
 

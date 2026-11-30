@@ -1,0 +1,40 @@
+# Design reference
+
+The exported Libero Scoreboard canvas: sport selection, football and volleyball
+boards, the football update states, the scorer console, and the semiotics
+(app icons, logo kit, motion, favicon states). This replaces the Claude Design
+canvas as the design reference.
+
+## What lives here
+
+- `canvas/` — the export, unchanged: one `.dc.html` artboard per page, plus
+  `canvas.json` (the index: page, artboard position and size, notes) and
+  `_runtime/` (the scripts that let the artboards render in a browser).
+
+Artboards come in Dark/Light pairs and are named for their page and theme, e.g.
+`VolleyballDark.dc.html` and `VolleyballLight.dc.html`. `canvas.json` is the
+authoritative list — read it rather than guessing from filenames.
+
+## Conventions
+
+- **Don't hand-edit `canvas/`.** Re-export from the design tool and replace the
+  directory wholesale, so `canvas.json` stays in sync with the files.
+- **Reference material, not runtime assets.** Anything the app loads belongs in
+  `public/`. Shipped values live in `src/styles/tokens.css`, and the rules live
+  in [`docs/design-language.md`](../design-language.md).
+- **Excluded from Prettier** (`.prettierignore`) because it is generated output.
+
+## Viewing
+
+Serve the directory over HTTP — browsers block the artboard scripts on
+`file://`:
+
+```sh
+npx serve docs/design/canvas
+```
+
+Then open an artboard, for example `/VolleyballDark.dc.html`.
+
+You usually don't need a browser: the artboards are plain HTML, and the marks
+are inline `<svg>`, so read or grep them directly. Fonts load from Google Fonts,
+so an offline viewer falls back to a system sans.
