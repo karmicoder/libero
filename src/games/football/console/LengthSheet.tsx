@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import motion from '../../../motion/consoleMotion.module.css'
 import styles from './LengthSheet.module.css'
 import {
   formatLength,
@@ -65,7 +66,7 @@ export function LengthSheet({ periodName, minutes, onApply, onCancel }: Props) {
   return (
     <div
       ref={sheet}
-      className={styles.sheet}
+      className={`${styles.sheet} ${motion.sheetEnter}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}

@@ -1,0 +1,37 @@
+/*
+ * Console entry motion, shared so every sheet and toast arrives the same way.
+ * Quick and subtle: a short rise and fade, never in the scorer's way. The
+ * duration is the console token, so reduced motion drops it to zero in one
+ * place (tokens.css). Console surfaces leave at once; only board banners
+ * animate out. See docs/design-language.md.
+ */
+
+.sheetEnter {
+  animation: sheet-enter var(--duration-slow) var(--ease-enter);
+}
+
+.toastEnter {
+  animation: toast-enter var(--duration-slow) var(--ease-enter);
+}
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-2)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

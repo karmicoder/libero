@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import motion from '../../../motion/consoleMotion.module.css'
 import styles from './GoalSheet.module.css'
 import { backspace, parseNumber, typeDigit } from './keypad'
 
@@ -83,7 +84,7 @@ export function GoalSheet({ teamName, onDone, onSkip }: Props) {
   return (
     <div
       ref={sheet}
-      className={styles.sheet}
+      className={`${styles.sheet} ${motion.sheetEnter}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}

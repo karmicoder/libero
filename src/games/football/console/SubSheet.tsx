@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import motion from '../../../motion/consoleMotion.module.css'
 import type { SubstitutionPair } from '../state'
 import styles from './SubSheet.module.css'
 import { backspace, parseNumber, typeDigit } from './keypad'
@@ -122,7 +123,7 @@ export function SubSheet({ teamName, remaining, onConfirm, onCancel }: Props) {
   return (
     <div
       ref={sheet}
-      className={styles.sheet}
+      className={`${styles.sheet} ${motion.sheetEnter}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}

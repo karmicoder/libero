@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import motion from '../../../motion/consoleMotion.module.css'
 import { formatClock } from '../clock'
 import styles from './ClockSheet.module.css'
 import {
@@ -80,7 +81,7 @@ export function ClockSheet({
   return (
     <div
       ref={sheet}
-      className={styles.sheet}
+      className={`${styles.sheet} ${motion.sheetEnter}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}

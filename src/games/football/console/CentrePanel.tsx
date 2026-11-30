@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import motion from '../../../motion/consoleMotion.module.css'
 import type { DebouncedCommit } from '../../../match/useDebouncedCommit'
 import { monotonicNow, useNow } from '../../../match/useNow'
 import { clockControl, displayedSeconds, formatClock } from '../clock'
@@ -198,7 +199,11 @@ export function CentrePanel({
       )}
 
       <p className={styles.toast} role="status">
-        {toast}
+        {toast && (
+          <span key={toast} className={motion.toastEnter}>
+            {toast}
+          </span>
+        )}
       </p>
     </section>
   )

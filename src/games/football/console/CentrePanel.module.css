@@ -108,6 +108,8 @@
   font-size: var(--text-xl);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  /* The value is already true; only the pending marker fades in. */
+  transition: color var(--duration-fast);
 
   /* Not yet committed, so not yet on the board. */
   &[data-pending] {

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { cautionedNumbers } from '../cards'
+import motion from '../../../motion/consoleMotion.module.css'
 import type { CardColor, MatchEvent, TeamSide } from '../state'
 import styles from './CardSheet.module.css'
 import { backspace, parseNumber, typeDigit } from './keypad'
@@ -111,7 +112,7 @@ export function CardSheet({
   return (
     <div
       ref={sheet}
-      className={styles.sheet}
+      className={`${styles.sheet} ${motion.sheetEnter}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
