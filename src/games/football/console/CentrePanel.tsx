@@ -21,6 +21,8 @@ interface Props {
   beforePeriodChange: () => void
   /** Transient confirmation text, owned by the console. */
   toast: string | null
+  /** Changes with every message, so the same text can replay its entrance. */
+  toastKey: number
   onToast: (message: string) => void
 }
 
@@ -30,6 +32,7 @@ export function CentrePanel({
   stoppage,
   beforePeriodChange,
   toast,
+  toastKey,
   onToast,
 }: Props) {
   const running = state.clock.runningSince !== null
@@ -200,7 +203,7 @@ export function CentrePanel({
 
       <p className={styles.toast} role="status">
         {toast && (
-          <span key={toast} className={motion.toastEnter}>
+          <span key={toastKey} className={motion.toastEnter}>
             {toast}
           </span>
         )}

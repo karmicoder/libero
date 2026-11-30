@@ -744,6 +744,29 @@ describe('FootballConsole', () => {
       expect(undoButton()).toBeDisabled()
     })
 
+    it('restarts the toast when the same feedback repeats', () => {
+      vi.useFakeTimers()
+      try {
+        setup()
+        // Two goals, so both undos say "Undid goal".
+        for (let i = 0; i < 2; i++) {
+          fireEvent.click(screen.getByRole('button', { name: 'Goal for Home' }))
+          fireEvent.click(screen.getByRole('button', { name: 'Skip details' }))
+        }
+        fireEvent.click(undoButton())
+        expect(screen.getByText('Undid goal')).toBeInTheDocument()
+        act(() => vi.advanceTimersByTime(2000))
+        fireEvent.click(undoButton())
+        // The second message restarts the dwell, so it is still there at 4 s.
+        act(() => vi.advanceTimersByTime(2000))
+        expect(screen.getByText('Undid goal')).toBeInTheDocument()
+        act(() => vi.advanceTimersByTime(1000))
+        expect(screen.queryByText('Undid goal')).toBeNull()
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
     it('leaves a running clock running', async () => {
       const { store, user } = setup()
       await user.click(primary())

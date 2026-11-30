@@ -48,26 +48,28 @@ All in `src/styles/tokens.css`. Components consume these and never write a liter
 | `--ease-emphasis`              | `cubic-bezier(0.34,1.56,0.64,1)` | Overshoot for pops                                     |
 | `--motion-distance-roll`       | 0.6 em                           | Digit travel; em so it scales with the numeral         |
 | `--motion-distance-nudge`      | 0.04 em                          | Settle back into alignment after a roll                |
+| `--motion-distance-sheet`      | 0.75 rem                         | Console sheet entry rise                               |
+| `--motion-distance-toast`      | 0.5 rem                          | Console toast entry rise                               |
 | `--motion-scale-pulse`         | 1.05                             | Pulse on a changed value                               |
 | `--motion-scale-pop-indicator` | 1.18                             | Serve dot overshoot                                    |
 | `--motion-scale-pop-pip`       | 1.25                             | Set pip overshoot                                      |
 
-Stagger for sequences uses 30 ms steps (see the tile entrance in `components.css`).
+Stagger for sequences uses `--motion-stagger` (30 ms; see the sport-select tile entrance in `SportTile.module.css`).
 
 ### Patterns
 
 Each pattern lists timing and easing. Reduced motion applies to console motion only (see Reduced motion).
 
-| Pattern                                        | Motion                                                                                                                                                                                                        |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Value change** (digit roll)                  | Outgoing digit rolls up and fades: 420 ms, ease-in. Incoming digit rolls up from below: 520 ms, `--ease-enter`, with a 1.05 scale pulse and a small nudge back into alignment. Only digits that changed move. |
-| **Emphasis** (pulse)                           | Scale to 1.05 and back, as part of the value change.                                                                                                                                                          |
-| **Indicator move** (serve dot, possession)     | Old indicator scales out 320 ms; new one pops in 480 ms with overshoot to 1.18 then 1.                                                                                                                        |
-| **State highlight** (set win)                  | Highlight the winning score for 500 ms; pop the new set pip 480 ms to 1.25 then 1; then roll both scores to zero as a multi-second sequence.                                                                  |
-| **Enter** (banners, sheets, toasts, tiles)     | Console surfaces rise a short distance and fade in with `--ease-enter` over `--duration-slow`; the tile entrance staggers by 30 ms. Board banners enter after `--motion-enter-delay`.                         |
-| **Exit** (board banners)                       | Board banners leave with `--ease-exit` over `--motion-board-exit`. Console sheets and toasts close at once: an exit would keep the next action waiting behind an animation.                                   |
-| **Sequence and stagger**                       | Steps offset by 30 ms; a sequence never blocks a newer change.                                                                                                                                                |
-| **Pending or confirming** (debounced controls) | Console shows the pending value at once and marks it pending with a `--duration-fast` colour fade; no travel.                                                                                                 |
+| Pattern                                        | Motion                                                                                                                                                                                                          |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Value change** (digit roll)                  | Outgoing digit rolls up and fades: 420 ms, ease-in. Incoming digit rolls up from below: 520 ms, `--ease-enter`, with a 1.05 scale pulse and a small nudge back into alignment. Only digits that changed move.   |
+| **Emphasis** (pulse)                           | Scale to 1.05 and back, as part of the value change.                                                                                                                                                            |
+| **Indicator move** (serve dot, possession)     | Old indicator scales out 320 ms; new one pops in 480 ms with overshoot to 1.18 then 1.                                                                                                                          |
+| **State highlight** (set win)                  | Highlight the winning score for 500 ms; pop the new set pip 480 ms to 1.25 then 1; then roll both scores to zero as a multi-second sequence.                                                                    |
+| **Enter** (banners, sheets, toasts, tiles)     | Console surfaces rise a short distance and fade in with `--ease-enter` over `--duration-slow`; the sport-select tile entrance staggers by `--motion-stagger`. Board banners enter after `--motion-enter-delay`. |
+| **Exit** (board banners)                       | Board banners leave with `--ease-exit` over `--motion-board-exit`. Console sheets and toasts close at once: an exit would keep the next action waiting behind an animation.                                     |
+| **Sequence and stagger**                       | Steps offset by 30 ms; a sequence never blocks a newer change.                                                                                                                                                  |
+| **Pending or confirming** (debounced controls) | Console shows the pending value at once and marks it pending with a `--duration-fast` fade; no travel.                                                                                                          |
 
 The digit roll is implemented once, in `src/motion/` (`RollingNumber`), and is reusable by any board. The football board uses it for both scores; the volleyball board will use it for points, and the indicator and highlight patterns follow the same shape.
 
