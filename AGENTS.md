@@ -34,7 +34,7 @@ Motion rules, tokens and patterns are in `docs/design-language.md`; use the `--m
 - **"10-foot" scoreboard.** Boards are read from across a room: huge, high-contrast, glanceable type. Layout is defined by aspect ratio (a scaled 16:9 stage), not pixel sizes.
 - **Debounce repeated-press adjustments, never discrete events.** Controls where the operator nudges a number with repeated presses (stoppage time ±, subs remaining ±) use `useDebouncedCommit` (`src/match/`): the console shows the pending value at once, marks it pending, and dispatches once after 1000 ms unchanged, so the boards never flash intermediate values. Flush on blur and before a dependent dispatch (e.g. period change). Goals, cards, substitutions and clock start/stop dispatch immediately. Timers here only pace the UI; they never feed the game clock.
 
-- **Design reference:** `docs/design/` holds the exported canvas: one HTML artboard per page (e.g. `SemioticsKit.dc.html`), indexed by `canvas.json`. Read the HTML directly; it is plain text, and the marks are inline SVG. Check it for UI work and note any deviation in the PR.
+- **Design reference:** `docs/design/canvas/` holds the exported canvas: one HTML file per artboard (e.g. `SemioticsKitDark.dc.html`), indexed by `canvas.json`. Read the HTML directly; it is plain text, and the marks are inline SVG. Check it for UI work and note any deviation in the PR.
 
 ## Conventions
 

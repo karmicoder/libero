@@ -7,17 +7,17 @@ Anything left out is listed below.
 
 ### Sport selection
 
-- `SportSelect.dc.html` — Sport selection (dark)
+- `SportSelectDark.dc.html` — Sport selection (dark)
 - `SportSelectLight.dc.html` — Sport selection (light)
 
 ### Football (soccer)
 
-- `Dark.dc.html` — Dark (default)
-- `Light.dc.html` — Light (Throttle-based)
-- `MinimalDark.dc.html` — Minimal Dark
-- `MinimalLight.dc.html` — Minimal Light
-- `DarkRedCards.dc.html` — Dark + red cards
-- `LightRedCards.dc.html` — Light + red cards
+- `FootballDark.dc.html` — Dark (default)
+- `FootballLight.dc.html` — Light (Throttle-based)
+- `FootballMinimalDark.dc.html` — Minimal Dark
+- `FootballMinimalLight.dc.html` — Minimal Light
+- `FootballRedCardsDark.dc.html` — Dark + red cards
+- `FootballRedCardsLight.dc.html` — Light + red cards
 
 ### Volleyball
 
@@ -47,20 +47,20 @@ Anything left out is listed below.
 
 ### Control panel
 
-- `ControlFootball.dc.html` — Scorer console · Football (dark)
+- `ControlFootballDark.dc.html` — Scorer console · Football (dark)
 - `ControlFootballLight.dc.html` — Scorer console · Football (light)
-- `ControlFootballSettings.dc.html` — Settings · Football (dark)
+- `ControlFootballSettingsDark.dc.html` — Settings · Football (dark)
 - `ControlFootballSettingsLight.dc.html` — Settings · Football (light)
 
 ### Semiotics
 
-- `Semiotics.dc.html` — App icons (dark)
+- `SemioticsDark.dc.html` — App icons (dark)
 - `SemioticsLight.dc.html` — App icons (light)
-- `SemioticsKit.dc.html` — Logo kit (dark)
+- `SemioticsKitDark.dc.html` — Logo kit (dark)
 - `SemioticsKitLight.dc.html` — Logo kit (light)
-- `SemioticsMotion.dc.html` — Animated icon (dark)
+- `SemioticsMotionDark.dc.html` — Animated icon (dark)
 - `SemioticsMotionLight.dc.html` — Animated icon (light)
-- `SemioticsStates.dc.html` — Favicon states (dark)
+- `SemioticsStatesDark.dc.html` — Favicon states (dark)
 - `SemioticsStatesLight.dc.html` — Favicon states (light)
 
 ### Other files

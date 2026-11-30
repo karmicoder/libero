@@ -101,7 +101,7 @@
       "is_interactive": true
     },
     {
-      "file": "Dark.dc.html",
+      "file": "FootballDark.dc.html",
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -110,7 +110,7 @@
       "page": "page-1"
     },
     {
-      "file": "Light.dc.html",
+      "file": "FootballLight.dc.html",
       "x": 1360,
       "y": 0,
       "w": 1280,
@@ -119,7 +119,7 @@
       "page": "page-1"
     },
     {
-      "file": "MinimalDark.dc.html",
+      "file": "FootballMinimalDark.dc.html",
       "x": 0,
       "y": 840,
       "w": 1280,
@@ -128,7 +128,7 @@
       "page": "page-1"
     },
     {
-      "file": "MinimalLight.dc.html",
+      "file": "FootballMinimalLight.dc.html",
       "x": 1360,
       "y": 840,
       "w": 1280,
@@ -137,7 +137,7 @@
       "page": "page-1"
     },
     {
-      "file": "DarkRedCards.dc.html",
+      "file": "FootballRedCardsDark.dc.html",
       "x": 2995,
       "y": 0,
       "w": 1280,
@@ -146,7 +146,7 @@
       "page": "page-1"
     },
     {
-      "file": "LightRedCards.dc.html",
+      "file": "FootballRedCardsLight.dc.html",
       "x": 4355,
       "y": 0,
       "w": 1280,
@@ -155,7 +155,7 @@
       "page": "page-1"
     },
     {
-      "file": "ControlFootball.dc.html",
+      "file": "ControlFootballDark.dc.html",
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -271,7 +271,7 @@
       "is_interactive": true
     },
     {
-      "file": "ControlFootballSettings.dc.html",
+      "file": "ControlFootballSettingsDark.dc.html",
       "x": 0,
       "y": 880,
       "w": 1280,
@@ -291,7 +291,7 @@
       "is_interactive": true
     },
     {
-      "file": "SportSelect.dc.html",
+      "file": "SportSelectDark.dc.html",
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -311,7 +311,7 @@
       "is_interactive": true
     },
     {
-      "file": "Semiotics.dc.html",
+      "file": "SemioticsDark.dc.html",
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -329,7 +329,7 @@
       "page": "page-6"
     },
     {
-      "file": "SemioticsKit.dc.html",
+      "file": "SemioticsKitDark.dc.html",
       "x": 0,
       "y": 880,
       "w": 1280,
@@ -347,7 +347,7 @@
       "page": "page-6"
     },
     {
-      "file": "SemioticsMotion.dc.html",
+      "file": "SemioticsMotionDark.dc.html",
       "x": 0,
       "y": 1760,
       "w": 1280,
@@ -367,7 +367,7 @@
       "is_interactive": true
     },
     {
-      "file": "SemioticsStates.dc.html",
+      "file": "SemioticsStatesDark.dc.html",
       "x": 0,
       "y": 2640,
       "w": 1280,

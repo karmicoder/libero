@@ -7,7 +7,7 @@
 - **Before starting:** find or open an issue describing the change. For anything non-trivial, agree on the approach in the issue first.
 - **Branches and PRs:** reference the issue in the PR description. Use `Closes #123` so merging closes it.
 - **Scope:** one issue per focused change. Split follow-ups into new issues rather than growing a PR.
-- **Design:** the design reference is [`docs/design/`](docs/design/) — the exported canvas, one HTML artboard per page; the relevant issue may link a specific page. Note any deviation from it in the PR.
+- **Design:** the design reference is [`docs/design/`](docs/design/) — the exported canvas, one HTML file per artboard under `docs/design/canvas/`; the relevant issue may link a specific page. Note any deviation from it in the PR.
 
 ## Before opening a PR
 
