@@ -12,6 +12,7 @@ dist
 dist-ssr
 playwright-report
 test-results
+.playwright-mcp
 *.local
 
 # Editor directories and files
