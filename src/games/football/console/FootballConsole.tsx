@@ -129,12 +129,19 @@ export function FootballConsole({
         }
       : undefined
 
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToastText] = useState<string | null>(null)
+  // Every message gets a new key, so repeating the same feedback restarts its
+  // entrance and its dwell instead of reusing the node.
+  const [toastKey, setToastKey] = useState(0)
+  const setToast = (message: string) => {
+    setToastText(message)
+    setToastKey((key) => key + 1)
+  }
   useEffect(() => {
     if (toast === null) return
-    const timer = setTimeout(() => setToast(null), TOAST_MS)
+    const timer = setTimeout(() => setToastText(null), TOAST_MS)
     return () => clearTimeout(timer)
-  }, [toast])
+  }, [toast, toastKey])
 
   // One sheet at a time: opening one drops whichever other is open.
   const openCardSheet = (side: TeamSide) => {
@@ -359,6 +366,7 @@ export function FootballConsole({
             stoppage={stoppage}
             beforePeriodChange={flushAdjustments}
             toast={toast}
+            toastKey={toastKey}
             onToast={setToast}
           />
           <TeamColumn
