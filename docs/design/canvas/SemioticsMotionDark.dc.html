@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Libero Icon Motion Dark</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Oxanium:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;color:#fff;font-family:'Atkinson Hyperlegible',sans-serif}
+*{box-sizing:border-box}
+.num{font-family:'Oxanium','Atkinson Hyperlegible',sans-serif}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8c8c8c}
+.cap{font-size:12px;font-weight:700;letter-spacing:.1em;color:#8c8c8c}
+
+.ball{transform-box:fill-box;transform-origin:50% 100%}
+.bA{animation:bA .9s infinite}
+.bB{animation:bB 1.6s infinite}
+.bC{animation:bC 1s infinite}
+@keyframes bA{
+0%{transform:translateY(0) scale(1.16,.84);animation-timing-function:cubic-bezier(.25,.6,.4,1)}
+50%{transform:translateY(-22px) scale(.96,1.06);animation-timing-function:cubic-bezier(.6,0,.75,.4)}
+100%{transform:translateY(0) scale(1.16,.84)}}
+@keyframes bB{
+0%{transform:translateY(0) scale(1.14,.86);animation-timing-function:cubic-bezier(.25,.6,.4,1)}
+19%{transform:translateY(-22px) scale(.97,1.05);animation-timing-function:cubic-bezier(.6,0,.75,.4)}
+38%{transform:translateY(0) scale(1.14,.86);animation-timing-function:cubic-bezier(.25,.6,.4,1)}
+50%{transform:translateY(-9px) scale(.98,1.03);animation-timing-function:cubic-bezier(.6,0,.75,.4)}
+60%{transform:translateY(0) scale(1.08,.92);animation-timing-function:ease-out}
+68%,100%{transform:translateY(0) scale(1,1)}}
+@keyframes bC{
+0%{transform:translateY(0) scale(1.1,.9);animation-timing-function:cubic-bezier(.25,.6,.4,1)}
+17%{transform:translateY(-12px) scale(.98,1.04);animation-timing-function:cubic-bezier(.6,0,.75,.4)}
+34%{transform:translateY(0) scale(1.1,.9);animation-timing-function:ease-out}
+44%,100%{transform:translateY(0) scale(1,1)}}
+@media (prefers-reduced-motion: reduce){.bA,.bB,.bC{animation:none}}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;display:flex;flex-direction:column;background:#000;color:#fff;overflow:hidden">
+<div style="height:56px;flex:none;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:2px solid #1c1c1f">
+<span style="font-weight:700;font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:#cfcfcf">Libero</span>
+<span style="width:2px;height:20px;background:#1c1c1f"></span>
+<span class="lbl">Semiotics &middot; Animated icon</span>
+</div>
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:32px 48px 0">
+<div class="num" style="font-weight:500;font-size:44px;letter-spacing:.08em;text-transform:uppercase;line-height:1.1">The ball bounces</div>
+<div style="margin-top:8px;font-size:18px;color:#cfcfcf">The serve dot is the activity indicator. Three rhythms, one shape, and the same at 16 px.</div>
+<div style="margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center;background:#111113;border:2px solid #252528;border-radius:24px;padding:28px 20px 22px;min-width:0">
+<div class="lbl">Option A &middot; 0.9 s loop</div>
+<div style="margin:22px 0 20px"><svg width="160" height="160" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bA" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg></div>
+<div class="num" style="font-weight:500;font-size:26px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1">Loading</div>
+<div style="margin-top:10px;font-size:15px;line-height:1.4;color:#cfcfcf;text-align:center;min-height:42px">Bounces once every 0.9 s. Use while a screen or match is loading.</div>
+<div style="width:100%;height:2px;background:#1c1c1f;margin:16px 0 20px"></div>
+<div style="display:flex;align-items:flex-end;justify-content:center;gap:28px;height:84px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="64" height="64" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bA" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">64</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="32" height="32" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bA" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">32</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bA" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">16</span></div>
+</div>
+<div style="margin-top:22px;display:flex;align-items:center;gap:8px;height:34px;padding:0 16px 0 10px;border-radius:10px;background:#1c1c1f;font-size:13px;font-weight:700;color:#cfcfcf;font-variant-numeric:tabular-nums"><svg width="16" height="16" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bA" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span>Libero · Loading…</span></div>
+<div style="margin-top:20px;height:28px;display:flex;align-items:center"><div style="display:flex;align-items:center;gap:3.6px"><svg width="16.6" height="15.7" viewBox="11 11 46 43.5" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="12" y="12" width="12" height="40" fill="#cfcfcf"/><rect x="12" y="40" width="26" height="12" fill="#cfcfcf"/><circle class="ball bA" cx="49" cy="46" r="8" fill="#4a78ff"/></svg><span style="font-weight:700;font-size:20px;letter-spacing:.32em;text-transform:uppercase;color:#cfcfcf">IBERO</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#111113;border:2px solid #252528;border-radius:24px;padding:28px 20px 22px;min-width:0">
+<div class="lbl">Option B &middot; 1.6 s loop</div>
+<div style="margin:22px 0 20px"><svg width="160" height="160" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bB" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg></div>
+<div class="num" style="font-weight:500;font-size:26px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1">Dribble</div>
+<div style="margin-top:10px;font-size:15px;line-height:1.4;color:#cfcfcf;text-align:center;min-height:42px">Two bounces, then a rest. Use for saving and other async actions.</div>
+<div style="width:100%;height:2px;background:#1c1c1f;margin:16px 0 20px"></div>
+<div style="display:flex;align-items:flex-end;justify-content:center;gap:28px;height:84px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="64" height="64" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bB" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">64</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="32" height="32" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bB" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">32</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bB" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">16</span></div>
+</div>
+<div style="margin-top:22px;display:flex;align-items:center;gap:8px;height:34px;padding:0 16px 0 10px;border-radius:10px;background:#1c1c1f;font-size:13px;font-weight:700;color:#cfcfcf;font-variant-numeric:tabular-nums"><svg width="16" height="16" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bB" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span>Libero · Saving…</span></div>
+<div style="margin-top:20px;height:28px;display:flex;align-items:center"><div style="display:flex;align-items:center;gap:3.6px"><svg width="16.6" height="15.7" viewBox="11 11 46 43.5" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="12" y="12" width="12" height="40" fill="#cfcfcf"/><rect x="12" y="40" width="26" height="12" fill="#cfcfcf"/><circle class="ball bB" cx="49" cy="46" r="8" fill="#4a78ff"/></svg><span style="font-weight:700;font-size:20px;letter-spacing:.32em;text-transform:uppercase;color:#cfcfcf">IBERO</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#111113;border:2px solid #252528;border-radius:24px;padding:28px 20px 22px;min-width:0">
+<div class="lbl">Option C &middot; 1 s loop</div>
+<div style="margin:22px 0 20px"><svg width="160" height="160" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bC" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg></div>
+<div class="num" style="font-weight:500;font-size:26px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1">Clock tick</div>
+<div style="margin-top:10px;font-size:15px;line-height:1.4;color:#cfcfcf;text-align:center;min-height:42px">One small hop per second, in step with a running clock.</div>
+<div style="width:100%;height:2px;background:#1c1c1f;margin:16px 0 20px"></div>
+<div style="display:flex;align-items:flex-end;justify-content:center;gap:28px;height:84px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="64" height="64" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bC" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">64</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="32" height="32" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bC" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">32</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bC" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span class="cap">16</span></div>
+</div>
+<div style="margin-top:22px;display:flex;align-items:center;gap:8px;height:34px;padding:0 16px 0 10px;border-radius:10px;background:#1c1c1f;font-size:13px;font-weight:700;color:#cfcfcf;font-variant-numeric:tabular-nums"><svg width="16" height="16" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#000" stroke="#34343a" stroke-width="1.5"/><rect x="12" y="12" width="10" height="40" fill="#fff"/><rect x="12" y="42" width="26" height="10" fill="#fff"/><circle class="ball bC" cx="47" cy="47" r="6.5" fill="#4a78ff"/></svg><span>Libero · {{ clock }}</span></div>
+<div style="margin-top:20px;height:28px;display:flex;align-items:center"><div style="display:flex;align-items:center;gap:3.6px"><svg width="16.6" height="15.7" viewBox="11 11 46 43.5" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect x="12" y="12" width="12" height="40" fill="#cfcfcf"/><rect x="12" y="40" width="26" height="12" fill="#cfcfcf"/><circle class="ball bC" cx="49" cy="46" r="8" fill="#4a78ff"/></svg><span style="font-weight:700;font-size:20px;letter-spacing:.32em;text-transform:uppercase;color:#cfcfcf">IBERO</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._t = setInterval(() => { this.setState({ sec: ((this.state && this.state.sec) || 0) + 1 }); }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const n = (this.state && this.state.sec) || 0;
+    const p = (v) => (v < 10 ? '0' : '') + v;
+    return { clock: p(Math.floor(n / 60) % 60) + ':' + p(n % 60) };
+  }
+}
+</script>
+</body>
+</html>

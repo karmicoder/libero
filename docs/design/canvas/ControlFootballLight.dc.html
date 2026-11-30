@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Libero Control Football Light</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Oxanium:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f2ec;color:#15181e;font-family:'Atkinson Hyperlegible',sans-serif}
+*{box-sizing:border-box}
+button,input{font-family:inherit}
+button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.num{font-family:'Oxanium','Atkinson Hyperlegible',sans-serif;font-variant-numeric:tabular-nums}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6f747c}
+.card{background:#ffffff;border:2px solid #e0dcd0;border-radius:20px}
+.btn{border:0;background:#e9e6dc;color:#15181e;border-radius:14px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;transition:transform 120ms cubic-bezier(.2,0,0,1),background 120ms}
+.btn:hover{background:#dcd8cc}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible,.key:focus-visible,.seg:focus-visible,.field:focus-visible,.pip:focus-visible{outline:3px solid #15181e;outline-offset:2px}
+.prim{background:#15181e;color:#f4f2ec}.prim:hover{background:#2c3038}
+.ghost{background:transparent;border:2px solid #c9c5b8}.ghost:hover{background:#e9e6dc}
+.danger{color:#d92d20}
+.go{background:#1a7f37;color:#ffffff}.go:hover{background:#23913f}
+.stop{background:#d92d20;color:#ffffff}.stop:hover{background:#e0463a}
+.seg{border:0;height:48px;border-radius:12px;background:#e9e6dc;color:#444952;font-weight:700;font-size:16px;transition:background 140ms,color 140ms,transform 120ms}
+.seg:hover{background:#dcd8cc}.seg:active{transform:scale(.95)}
+.seg.on{background:#15181e;color:#f4f2ec}
+.seg.yel.on{background:#f5c400;color:#15181e}.seg.red.on{background:#d92d20;color:#ffffff}
+.key{height:52px;border:0;border-radius:12px;background:#e9e6dc;font-family:'Oxanium',sans-serif;font-size:26px;font-weight:600;color:#15181e;transition:transform 100ms,background 100ms}
+.key:hover{background:#dcd8cc}.key:active{transform:scale(.93);background:#c9c5b8}
+.bigkeys .key{height:64px}
+.key.fn{font-family:'Atkinson Hyperlegible',sans-serif;font-size:16px;font-weight:700;color:#444952}
+.key.ok{background:#15181e;color:#f4f2ec;font-family:'Atkinson Hyperlegible',sans-serif;font-size:16px;font-weight:700}
+.field{height:60px;border-radius:14px;border:2px solid #dcd8cc;background:#f4f2ec;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 16px;gap:0;text-align:left;transition:border-color 140ms,background 140ms}
+.field.active{border-color:#1f4fe0;background:#ffffff}
+.dis{opacity:.35;pointer-events:none}
+.pip{width:32px;height:32px;border-radius:50%;border:3px solid #6f747c;background:transparent;padding:0;transition:background 160ms,border-color 160ms,transform 120ms}
+.pip:active{transform:scale(.85)}
+.pip.on{background:#15181e;border-color:#15181e}
+.nameinput{width:100%;height:56px;background:transparent;border:0;border-bottom:3px dotted #c9c5b8;color:#15181e;font-family:'Oxanium','Atkinson Hyperlegible',sans-serif;font-weight:500;font-size:36px;letter-spacing:.08em;text-transform:uppercase;padding:0 40px 0 0;outline:none;border-radius:0}
+.nameinput:hover{border-bottom-color:#6f747c}
+.nameinput:focus{border-bottom:3px solid #15181e}
+.logrow{display:flex;align-items:center;gap:12px;height:40px;font-size:18px;border-top:1px solid #e5e1d6}
+.chip{border:0;height:36px;padding:0 12px;border-radius:10px;background:#dcd8cc;color:#15181e;font-family:'Oxanium',sans-serif;font-weight:600;font-size:20px;display:flex;align-items:center;gap:8px;animation:chip-in 200ms cubic-bezier(.2,0,0,1)}
+.chip:hover{background:#c9c5b8}
+@keyframes chip-in{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheet-up{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+.sheet{animation:sheet-up 240ms cubic-bezier(.2,0,0,1)}
+@keyframes pop-a{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes pop-b{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
+.pop-a{animation:pop-a 420ms cubic-bezier(.2,0,0,1)}
+.pop-b{animation:pop-b 420ms cubic-bezier(.2,0,0,1)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.subkeys .key{height:48px}
+.act{background:#ffffff;border:2px solid #6f747c}.act:hover{background:#e9e6dc;border-color:#15181e}
+.actcard{border-color:#6f747c}
+.subbtn{flex:1;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:12px;color:#15181e;transition:background 120ms,transform 120ms}
+.subbtn:hover{background:#e9e6dc}.subbtn:active{background:#e9e6dc}
+.subbtn:focus-visible,.subinput:focus-visible{outline:3px solid #15181e;outline-offset:-3px}
+.subfield{width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-left:2px solid #e0dcd0;background:#f4f2ec;cursor:text}
+.subinput{width:100%;height:48px;background:transparent;border:0;color:#15181e;font-family:'Oxanium',sans-serif;font-weight:600;font-size:40px;text-align:center;padding:0;outline:none}
+.subfield:focus-within{background:#ffffff}
+.mp{width:8px;height:8px;border-radius:50%;border:2px solid #6f747c;display:block}
+.mp.on{background:#15181e;border-color:#15181e}
+.live{animation:pulse 1.2s ease-in-out infinite}
+@keyframes toast-in{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.toast{animation:toast-in 220ms cubic-bezier(.2,0,0,1)}
+@keyframes libero-slide-in{from{transform:translateY(-110%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes libero-slide-out{from{transform:translateY(0);opacity:1}to{transform:translateY(-110%);opacity:0}}
+@keyframes libero-fade-out{from{opacity:1}to{opacity:0}}
+.libero-update{animation:libero-slide-in 560ms cubic-bezier(0.2,0,0,1) 0ms both,libero-slide-out 480ms cubic-bezier(0.4,0,1,1) 8000ms forwards}
+@media (prefers-reduced-motion: reduce){.sheet,.chip,.toast,.pop-a,.pop-b,.live{animation:none}.libero-update{animation:libero-fade-out 240ms linear 8000ms forwards}.btn,.key,.seg,.pip{transition:none}}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;display:flex;flex-direction:column;background:#f4f2ec;color:#15181e;overflow:hidden">
+<div style="height:56px;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;border-bottom:2px solid #dcd8cc">
+<div style="display:flex;align-items:center;gap:16px">
+<div role="img" aria-label="Libero" style="display:flex;align-items:center;gap:3.3px"><svg width="14.9" height="14.1" viewBox="11 11 46 43.5" style="display:block;flex:none" aria-hidden="true"><rect x="12" y="12" width="12" height="40" fill="#1f4fe0"/><rect x="12" y="40" width="26" height="12" fill="#1f4fe0"/><circle cx="49" cy="46" r="8" fill="#1f4fe0"/></svg><span style="font-weight:700;font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:#1f4fe0" aria-hidden="true">IBERO</span></div>
+<span style="width:2px;height:20px;background:#dcd8cc"></span>
+<span class="lbl" style="color:#444952;font-size:14px">Scorer console · Football</span>
+</div>
+<div style="min-width:320px;display:flex;justify-content:center;height:40px;align-items:center">
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" style="background:#15181e;color:#f4f2ec;border-radius:99px;padding:0 20px;height:36px;display:flex;align-items:center;font-weight:700;font-size:15px">{{ toast }}</div></sc-if>
+</div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px">
+<button type="button" class="btn ghost {{ undoCls }}" style="height:40px;font-size:15px;padding:0 16px" onClick="{{ undo }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>{{ undoLabel }}</button>
+<button type="button" class="btn ghost" style="width:40px;height:40px;padding:0" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15181e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+</div>
+</div>
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px minmax(0,1fr);gap:16px;padding:16px">
+
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0">
+<div style="position:relative;height:56px">
+<input class="nameinput" value="{{ v.name }}" onInput="{{ v.onName }}" aria-label="Visitor · left team name" spellcheck="false" maxlength="14">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6f747c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:4px;top:17px;pointer-events:none" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+</div>
+<div class="card" style="height:176px;display:flex;align-items:center;gap:12px;padding:0 12px">
+<button type="button" class="btn" style="width:56px;height:56px;padding:0;font-size:32px;color:#444952" onClick="{{ v.minus }}" aria-label="Remove a goal from Visitor · left">−</button>
+<div class="num" style="flex:1;text-align:center;font-weight:600;font-size:136px;line-height:1"><span class="{{ v.popCls }}" style="display:inline-block">{{ v.score }}</span></div>
+<button type="button" class="btn prim" style="width:112px;height:128px;flex-direction:column;gap:4px;font-size:14px;letter-spacing:.14em" onClick="{{ v.plus }}" aria-label="Add a goal for Visitor · left"><span class="num" style="font-size:64px;font-weight:600;line-height:1;letter-spacing:0">+1</span>GOAL</button>
+</div>
+<div style="position:relative;flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:8px;height:100%">
+<div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px">
+<button type="button" class="btn act" style="height:80px;font-size:20px;gap:12px" onClick="{{ v.card }}" aria-label="Add a card for Visitor · left"><span style="display:flex;align-items:center"><span style="width:20px;height:28px;border-radius:4px;background:#f5c400"></span><span style="width:20px;height:28px;border-radius:4px;background:#d92d20;margin-left:-8px;box-shadow:0 0 0 3px #ffffff"></span></span>Card</button>
+<div class="card actcard" style="height:80px;display:flex;overflow:hidden">
+<button type="button" class="subbtn" onClick="{{ v.subOpen }}" aria-label="Make a substitution for Visitor · left">
+<span style="display:flex;flex-direction:column;gap:3px"><svg width="16" height="14" viewBox="0 0 32 28" aria-hidden="true"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg><svg width="16" height="14" viewBox="0 0 32 28" aria-hidden="true"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg></span>
+<span style="font-size:20px;font-weight:700">Subs</span>
+</button>
+<label class="subfield">
+<input class="subinput {{ v.subCls }}" inputmode="numeric" value="{{ v.subs }}" onInput="{{ v.onSubs }}" onFocus="{{ v.subSelect }}" aria-label="Substitutions remaining for Visitor · left" maxlength="2">
+<span class="lbl" style="font-size:11px">left</span>
+</label>
+</div>
+</div>
+<div class="card" style="flex:1;min-height:0;overflow:hidden;padding:12px 16px 0">
+<div class="lbl" style="height:24px">Match log</div>
+<sc-for list="{{ v.log }}" as="e" hint-placeholder-count="4">
+<div class="logrow">
+<span class="num" style="width:44px;color:#444952;font-weight:600">{{ e.min }}</span>
+<sc-if value="{{ e.isGoal }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 56 56" fill="none" stroke="#15181e" stroke-width="4" stroke-linejoin="round" aria-label="Goal"><circle cx="28" cy="28" r="25"></circle><polygon points="28,17 38,24 34,36 22,36 18,24" fill="#15181e"></polygon></svg></sc-if>
+<sc-if value="{{ e.isYellow }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:20px;border-radius:3px;background:#f5c400" role="img" aria-label="Yellow card"></span></sc-if>
+<sc-if value="{{ e.isRed }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:20px;border-radius:3px;background:#d92d20" role="img" aria-label="Red card"></span></sc-if>
+<sc-if value="{{ e.isSecond }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center" role="img" aria-label="Second yellow, red card"><span style="width:14px;height:20px;border-radius:3px;background:#f5c400"></span><span style="width:14px;height:20px;border-radius:3px;background:#d92d20;margin-left:-6px;box-shadow:0 0 0 2px #ffffff"></span></span></sc-if>
+<sc-if value="{{ e.isSub }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:12px;align-items:center"><sc-for list="{{ e.pairs }}" as="p" hint-placeholder-count="1"><span class="num" style="display:flex;align-items:center;gap:4px;font-weight:600;font-size:20px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg>{{ p.on }}<span style="width:4px"></span><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg>{{ p.off }}</span></sc-for></span></sc-if>
+<span class="num" style="font-weight:600;font-size:20px">{{ e.text }}</span>
+<span style="color:#6f747c;font-size:16px">{{ e.extra }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ v.showGoal }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Goal details" style="position:absolute;inset:0;background:#ffffff;border:2px solid #b5b1a4;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -12px 32px rgba(21,24,30,.18)">
+<div style="display:flex;align-items:center;justify-content:space-between;height:32px">
+<span class="num" style="font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Goal · {{ v.g.who }}</span>
+<span class="lbl">{{ v.g.hint }}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" class="field {{ v.g.scorerCls }}" onClick="{{ v.g.tapScorer }}"><span class="lbl" style="font-size:12px">Scored by</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ v.g.scorer }}</span></button>
+<button type="button" class="field {{ v.g.assistCls }}" onClick="{{ v.g.tapAssist }}"><span class="lbl" style="font-size:12px">Assist (optional)</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ v.g.assist }}</span></button>
+</div>
+<div class="" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ v.g.keys }}" as="k" hint-placeholder-count="12">
+<button type="button" class="{{ k.cls }}" onClick="{{ k.press }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;height:52px">
+<button type="button" class="btn ghost danger" style="padding:0 8px" onClick="{{ v.g.undo }}">Undo goal</button>
+<button type="button" class="btn ghost" style="padding:0 8px" onClick="{{ v.g.skip }}">{{ v.g.skipLabel }}</button>
+<button type="button" class="btn prim" style="padding:0 8px" onClick="{{ v.g.confirm }}">Confirm goal</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.showSub }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Substitution" style="position:absolute;inset:0;background:#ffffff;border:2px solid #b5b1a4;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -12px 32px rgba(21,24,30,.18)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px">
+<span class="num" style="font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">Substitution · {{ v.sb.who }}</span>
+<span class="lbl">{{ v.sb.hint }}</span>
+</div>
+<div style="display:flex;gap:8px;align-items:center;height:36px;overflow:hidden">
+<sc-for list="{{ v.sb.pairs }}" as="p" hint-placeholder-count="1">
+<button type="button" class="chip" style="height:36px" onClick="{{ p.remove }}" aria-label="Remove substitution {{ p.on }} for {{ p.off }}"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg><span>{{ p.on }}</span><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg><span>{{ p.off }}</span><span style="color:#6f747c;font-size:16px">✕</span></button>
+</sc-for>
+<span class="lbl" style="font-size:12px;color:#8a8f96">{{ v.sb.empty }}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" class="field {{ v.sb.offCls }}" onClick="{{ v.sb.tapOff }}"><span class="lbl" style="font-size:12px;display:flex;align-items:center;gap:6px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg>Player off</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ v.sb.off }}</span></button>
+<button type="button" class="field {{ v.sb.onCls }}" onClick="{{ v.sb.tapOn }}"><span class="lbl" style="font-size:12px;display:flex;align-items:center;gap:6px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg>Player on</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ v.sb.on }}</span></button>
+</div>
+<div class="subkeys" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ v.sb.keys }}" as="k" hint-placeholder-count="12">
+<button type="button" class="{{ k.cls }}" onClick="{{ k.press }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;height:52px">
+<button type="button" class="btn ghost" onClick="{{ v.sb.cancel }}">Cancel</button>
+<button type="button" class="btn prim {{ v.sb.confirmCls }}" onClick="{{ v.sb.confirm }}">{{ v.sb.confirmLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.showCard }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Add card" style="position:absolute;inset:0;background:#ffffff;border:2px solid #b5b1a4;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -12px 32px rgba(21,24,30,.18)">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" class="seg yel {{ v.c.yelCls }}" style="height:40px" onClick="{{ v.c.setYellow }}">Yellow</button>
+<button type="button" class="seg red {{ v.c.redCls }}" style="height:40px" onClick="{{ v.c.setRed }}">Red</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;height:32px">
+<button type="button" class="seg {{ v.c.vCls }}" style="height:32px;font-size:14px" onClick="{{ v.c.setV }}">{{ v.c.vName }}</button>
+<button type="button" class="seg {{ v.c.hCls }}" style="height:32px;font-size:14px" onClick="{{ v.c.setH }}">{{ v.c.hName }}</button>
+</div>
+<div class="field active" style="height:60px;flex-direction:row;align-items:center;gap:8px;overflow:hidden">
+<sc-for list="{{ v.c.nums }}" as="n" hint-placeholder-count="2">
+<button type="button" class="chip" onClick="{{ n.remove }}" aria-label="Remove number {{ n.n }}"><span>#{{ n.n }}</span><sc-if value="{{ n.second }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:4px;font-size:12px;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;color:#d92d20"><span style="width:10px;height:14px;border-radius:2px;background:#d92d20"></span>RED</span></sc-if><span style="color:#6f747c;font-size:16px">✕</span></button>
+</sc-for>
+<span class="num" style="font-size:28px;font-weight:600;color:#15181e">#{{ v.c.cur }}</span>
+<span class="lbl" style="margin-left:auto;font-size:12px">{{ v.c.hint }}</span>
+</div>
+<div class="" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ v.c.keys }}" as="k" hint-placeholder-count="12">
+<button type="button" class="{{ k.cls }}" onClick="{{ k.press }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;height:52px">
+<button type="button" class="btn ghost" onClick="{{ v.c.cancel }}">Cancel</button>
+<button type="button" class="btn prim {{ v.c.confirmCls }}" onClick="{{ v.c.confirm }}"><sc-if value="{{ v.c.empty }}" hint-placeholder-val="{{ false }}"><span>Add a number</span></sc-if><sc-if value="{{ v.c.ready }}" hint-placeholder-val="{{ true }}"><span>Confirm</span><sc-if value="{{ v.c.hasY }}" hint-placeholder-val="{{ true }}"><span style="width:16px;height:22px;border-radius:4px;background:#f5c400"></span></sc-if><sc-if value="{{ v.c.hasR }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:22px;border-radius:4px;background:#d92d20"></span></sc-if><sc-if value="{{ v.c.hasS }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center"><span style="width:16px;height:22px;border-radius:4px;background:#f5c400"></span><span style="width:16px;height:22px;border-radius:4px;background:#d92d20;margin-left:-6px;box-shadow:0 0 0 2px #15181e"></span></span></sc-if></sc-if></button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;position:relative">
+<div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;justify-content:space-between;height:40px">
+<div style="display:flex;align-items:center;gap:10px">
+<span class="{{ live.dotCls }}" style="width:12px;height:12px;border-radius:50%;background:{{ live.dot }}"></span>
+<span class="lbl" style="color:#444952;font-size:15px">{{ live.status }}</span>
+<span class="lbl" style="font-size:15px">· {{ live.periodLabel }}</span>
+</div>
+<button type="button" class="btn ghost" style="height:40px;font-size:14px;padding:0 12px" onClick="{{ openClock }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg>Set time</button>
+</div>
+<button type="button" class="num" onClick="{{ openClock }}" aria-label="Set clock time" style="background:transparent;border:0;color:#1f4fe0;font-weight:600;font-size:116px;line-height:1;padding:0;height:116px;letter-spacing:.01em">{{ live.clock }}</button>
+<sc-if value="{{ live.running }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn stop" style="height:72px;font-size:22px;letter-spacing:.1em;position:relative;padding:0 84px 0 16px" onClick="{{ toggleClock }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#15181e" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"></rect><rect x="14" y="4" width="5" height="16" rx="1"></rect></svg>STOP CLOCK<span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);border:2px solid currentColor;opacity:.6;border-radius:8px;padding:2px 8px;font-size:12px;letter-spacing:.1em">SPACE</span></button>
+</sc-if>
+<sc-if value="{{ live.paused }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="btn go" style="height:72px;font-size:22px;letter-spacing:.1em;position:relative;padding:0 84px 0 16px" onClick="{{ toggleClock }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f4f2ec" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>{{ live.startLabel }}<span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);border:2px solid currentColor;opacity:.6;border-radius:8px;padding:2px 8px;font-size:12px;letter-spacing:.1em">SPACE</span></button>
+</sc-if>
+</div>
+<div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+<div class="lbl">Period</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+<sc-for list="{{ periods }}" as="p" hint-placeholder-count="6">
+<button type="button" class="seg {{ p.cls }}" style="padding:0" onClick="{{ p.tap }}">{{ p.short }}</button>
+</sc-for>
+</div>
+</div>
+<div class="card" style="padding:12px;display:flex;align-items:center;justify-content:space-between;height:80px">
+<div style="display:flex;flex-direction:column;gap:2px"><span class="lbl" style="color: #444952; font-size: 15px">Stoppage time</span><span class="lbl" style="font-size: 12px"><br></span></div>
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" class="btn" style="width:56px;height:56px;padding:0;font-size:28px" onClick="{{ stopDec }}" aria-label="Decrease stoppage time">−</button>
+<div class="num" style="width:76px;text-align:center;font-size:36px;font-weight:600"><span class="{{ stopCls }}" style="display:inline-block">{{ stopLabel }}</span></div>
+<button type="button" class="btn prim" style="width:56px;height:56px;padding:0;font-size:28px" onClick="{{ stopInc }}" aria-label="Increase stoppage time">+</button>
+</div>
+</div>
+<div class="card" style="flex:1;min-height:0;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Board preview</span><span role="img" aria-label="Board connected" title="Board connected" style="width:10px;height:10px;border-radius:50%;background:#1a7f37"></span></div>
+<div style="flex:1;min-height:0;background:#f4f2ec;border:1px solid #dcd8cc;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);gap:4px;align-items:center">
+<div style="display:flex;flex-direction:column;align-items:center;min-width:0">
+<div class="num" style="font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ v.name }}</div>
+<div class="num" style="font-weight:600;font-size:52px;line-height:1"><span class="{{ v.popCls }}" style="display:inline-block">{{ v.score }}</span></div>
+<div style="display:flex;gap:4px;margin-top:4px"><sc-for list="{{ v.pips }}" as="p" hint-placeholder-count="5"><span class="mp {{ p.cls }}"></span></sc-for></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:1px">
+<div class="num" style="font-weight:600;font-size:32px;line-height:1;color:#1f4fe0">{{ live.clock }}</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;gap:2px">
+<div style="display:flex;justify-content:flex-end;align-items:center;padding:0 2px"><sc-for list="{{ v.reds }}" as="r" hint-placeholder-count="0"><span style="width:12px;height:16px;border-radius:3px;background:#d92d20;border:2px solid #f4f2ec;margin-left:-4px" role="img" aria-label="Red card"></span></sc-for></div>
+<span style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#444952;white-space:nowrap">{{ live.periodLabel }}</span>
+<div style="display:flex;justify-content:flex-start;align-items:center;padding:0 2px"><sc-for list="{{ h.reds }}" as="r" hint-placeholder-count="0"><span style="width:12px;height:16px;border-radius:3px;background:#d92d20;border:2px solid #f4f2ec;margin-left:-4px" role="img" aria-label="Red card"></span></sc-for></div>
+</div>
+<sc-if value="{{ live.pill }}" hint-placeholder-val="{{ false }}"><div class="num" style="font-size:12px;font-weight:500;border:2px solid #1f4fe0;color:#1f4fe0;border-radius:99px;padding:0 10px;line-height:16px">{{ live.pillText }}</div></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;min-width:0">
+<div class="num" style="font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ h.name }}</div>
+<div class="num" style="font-weight:600;font-size:52px;line-height:1"><span class="{{ h.popCls }}" style="display:inline-block">{{ h.score }}</span></div>
+<div style="display:flex;gap:4px;margin-top:4px"><sc-for list="{{ h.pips }}" as="p" hint-placeholder-count="5"><span class="mp {{ p.cls }}"></span></sc-for></div>
+</div>
+</div>
+<div style="position:relative;height:36px;overflow:hidden;border-radius:10px">
+<sc-if value="{{ upL.up }}" hint-placeholder-val="{{ false }}">
+<div class="libero-update" style="position:absolute;top:0;left:0;height:36px;border-radius:10px;background:#15181e;color:#f4f2ec;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;white-space:nowrap">
+<span class="num" style="font-weight:600;font-size:18px;color:#cfcfcf">{{ upL.up.min }}</span>
+<span style="width:2px;height:16px;background:#5a5f68"></span>
+<sc-if value="{{ upL.up.isGoal }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 56 56" fill="none" stroke="#f4f2ec" stroke-width="4" stroke-linejoin="round" aria-label="Goal"><circle cx="28" cy="28" r="25"></circle><polygon points="28,17 38,24 34,36 22,36 18,24" fill="#f4f2ec"></polygon></svg><span class="num" style="font-weight:600;font-size:18px">{{ upL.up.scorer }}</span><span style="font-size:13px;font-weight:700;color:#cfcfcf">{{ upL.up.aLabel }}</span><span class="num" style="font-weight:600;font-size:18px;color:#cfcfcf">{{ upL.up.assist }}</span></sc-if>
+<sc-if value="{{ upL.up.isSub }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ upL.up.pairs }}" as="p" hint-placeholder-count="1"><span style="display:flex;align-items:center;gap:4px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#34c759"></path></svg><span class="num" style="font-weight:600;font-size:18px">{{ p.on }}</span><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off" style="margin-left:4px"><path d="M0 0 H32 L16 28 Z" fill="#ff453a"></path></svg><span class="num" style="font-weight:600;font-size:18px">{{ p.off }}</span></span></sc-for></sc-if>
+<sc-if value="{{ upL.up.isCard }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ upL.up.groups }}" as="g" hint-placeholder-count="1"><span style="display:flex;align-items:center;gap:6px"><sc-if value="{{ g.isY }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:18px;border-radius:3px;background:#ffd60a"></span></sc-if><sc-if value="{{ g.isR }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:18px;border-radius:3px;background:#ff453a"></span></sc-if><sc-if value="{{ g.isS }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center"><span style="width:12px;height:18px;border-radius:3px;background:#ffd60a"></span><span style="width:12px;height:18px;border-radius:3px;background:#ff453a;margin-left:-5px;box-shadow:0 0 0 2px #15181e"></span></span></sc-if><sc-for list="{{ g.nums }}" as="n" hint-placeholder-count="1"><span class="num" style="font-weight:600;font-size:18px">{{ n.n }}</span></sc-for></span></sc-for></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ upR.up }}" hint-placeholder-val="{{ false }}">
+<div class="libero-update" style="position:absolute;top:0;right:0;height:36px;border-radius:10px;background:#15181e;color:#f4f2ec;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;white-space:nowrap">
+<span class="num" style="font-weight:600;font-size:18px;color:#cfcfcf">{{ upR.up.min }}</span>
+<span style="width:2px;height:16px;background:#5a5f68"></span>
+<sc-if value="{{ upR.up.isGoal }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 56 56" fill="none" stroke="#f4f2ec" stroke-width="4" stroke-linejoin="round" aria-label="Goal"><circle cx="28" cy="28" r="25"></circle><polygon points="28,17 38,24 34,36 22,36 18,24" fill="#f4f2ec"></polygon></svg><span class="num" style="font-weight:600;font-size:18px">{{ upR.up.scorer }}</span><span style="font-size:13px;font-weight:700;color:#cfcfcf">{{ upR.up.aLabel }}</span><span class="num" style="font-weight:600;font-size:18px;color:#cfcfcf">{{ upR.up.assist }}</span></sc-if>
+<sc-if value="{{ upR.up.isSub }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ upR.up.pairs }}" as="p" hint-placeholder-count="1"><span style="display:flex;align-items:center;gap:4px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#34c759"></path></svg><span class="num" style="font-weight:600;font-size:18px">{{ p.on }}</span><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off" style="margin-left:4px"><path d="M0 0 H32 L16 28 Z" fill="#ff453a"></path></svg><span class="num" style="font-weight:600;font-size:18px">{{ p.off }}</span></span></sc-for></sc-if>
+<sc-if value="{{ upR.up.isCard }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ upR.up.groups }}" as="g" hint-placeholder-count="1"><span style="display:flex;align-items:center;gap:6px"><sc-if value="{{ g.isY }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:18px;border-radius:3px;background:#ffd60a"></span></sc-if><sc-if value="{{ g.isR }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:18px;border-radius:3px;background:#ff453a"></span></sc-if><sc-if value="{{ g.isS }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center"><span style="width:12px;height:18px;border-radius:3px;background:#ffd60a"></span><span style="width:12px;height:18px;border-radius:3px;background:#ff453a;margin-left:-5px;box-shadow:0 0 0 2px #15181e"></span></span></sc-if><sc-for list="{{ g.nums }}" as="n" hint-placeholder-count="1"><span class="num" style="font-weight:600;font-size:18px">{{ n.n }}</span></sc-for></span></sc-for></sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ clock.open }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Set clock" style="position:absolute;inset:0;background:#ffffff;border:2px solid #b5b1a4;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 40px rgba(21,24,30,.22);z-index:2">
+<div style="display:flex;align-items:center;justify-content:space-between;height:32px">
+<span class="num" style="font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Set clock</span>
+<button type="button" class="btn" style="width:40px;height:40px;padding:0;font-size:18px" onClick="{{ clock.cancel }}" aria-label="Close">✕</button>
+</div>
+<div style="text-align:center">
+<div class="num" style="font-weight:600;font-size:104px;line-height:1.1">{{ clock.display }}</div>
+<div class="lbl" style="margin-top:4px">Type mm:ss digits · 4 5 0 0 = 45:00</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{ clock.presets }}" as="p" hint-placeholder-count="4">
+<button type="button" class="seg" style="height:44px" onClick="{{ p.tap }}">{{ p.label }}</button>
+</sc-for>
+</div>
+<div class="bigkeys" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ clock.keys }}" as="k" hint-placeholder-count="12">
+<button type="button" class="{{ k.cls }}" onClick="{{ k.press }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;height:56px;margin-top:auto">
+<button type="button" class="btn ghost" onClick="{{ clock.cancel }}">Cancel</button>
+<button type="button" class="btn prim" onClick="{{ clock.apply }}">Set clock to {{ clock.display }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0">
+<div style="position:relative;height:56px">
+<input class="nameinput" value="{{ h.name }}" onInput="{{ h.onName }}" aria-label="Home · right team name" spellcheck="false" maxlength="14">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6f747c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:4px;top:17px;pointer-events:none" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+</div>
+<div class="card" style="height:176px;display:flex;align-items:center;gap:12px;padding:0 12px">
+<button type="button" class="btn" style="width:56px;height:56px;padding:0;font-size:32px;color:#444952" onClick="{{ h.minus }}" aria-label="Remove a goal from Home · right">−</button>
+<div class="num" style="flex:1;text-align:center;font-weight:600;font-size:136px;line-height:1"><span class="{{ h.popCls }}" style="display:inline-block">{{ h.score }}</span></div>
+<button type="button" class="btn prim" style="width:112px;height:128px;flex-direction:column;gap:4px;font-size:14px;letter-spacing:.14em" onClick="{{ h.plus }}" aria-label="Add a goal for Home · right"><span class="num" style="font-size:64px;font-weight:600;line-height:1;letter-spacing:0">+1</span>GOAL</button>
+</div>
+<div style="position:relative;flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:8px;height:100%">
+<div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px">
+<button type="button" class="btn act" style="height:80px;font-size:20px;gap:12px" onClick="{{ h.card }}" aria-label="Add a card for Home · right"><span style="display:flex;align-items:center"><span style="width:20px;height:28px;border-radius:4px;background:#f5c400"></span><span style="width:20px;height:28px;border-radius:4px;background:#d92d20;margin-left:-8px;box-shadow:0 0 0 3px #ffffff"></span></span>Card</button>
+<div class="card actcard" style="height:80px;display:flex;overflow:hidden">
+<button type="button" class="subbtn" onClick="{{ h.subOpen }}" aria-label="Make a substitution for Home · right">
+<span style="display:flex;flex-direction:column;gap:3px"><svg width="16" height="14" viewBox="0 0 32 28" aria-hidden="true"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg><svg width="16" height="14" viewBox="0 0 32 28" aria-hidden="true"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg></span>
+<span style="font-size:20px;font-weight:700">Subs</span>
+</button>
+<label class="subfield">
+<input class="subinput {{ h.subCls }}" inputmode="numeric" value="{{ h.subs }}" onInput="{{ h.onSubs }}" onFocus="{{ h.subSelect }}" aria-label="Substitutions remaining for Home · right" maxlength="2">
+<span class="lbl" style="font-size:11px">left</span>
+</label>
+</div>
+</div>
+<div class="card" style="flex:1;min-height:0;overflow:hidden;padding:12px 16px 0">
+<div class="lbl" style="height:24px">Match log</div>
+<sc-for list="{{ h.log }}" as="e" hint-placeholder-count="4">
+<div class="logrow">
+<span class="num" style="width:44px;color:#444952;font-weight:600">{{ e.min }}</span>
+<sc-if value="{{ e.isGoal }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 56 56" fill="none" stroke="#15181e" stroke-width="4" stroke-linejoin="round" aria-label="Goal"><circle cx="28" cy="28" r="25"></circle><polygon points="28,17 38,24 34,36 22,36 18,24" fill="#15181e"></polygon></svg></sc-if>
+<sc-if value="{{ e.isYellow }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:20px;border-radius:3px;background:#f5c400" role="img" aria-label="Yellow card"></span></sc-if>
+<sc-if value="{{ e.isRed }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:20px;border-radius:3px;background:#d92d20" role="img" aria-label="Red card"></span></sc-if>
+<sc-if value="{{ e.isSecond }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center" role="img" aria-label="Second yellow, red card"><span style="width:14px;height:20px;border-radius:3px;background:#f5c400"></span><span style="width:14px;height:20px;border-radius:3px;background:#d92d20;margin-left:-6px;box-shadow:0 0 0 2px #ffffff"></span></span></sc-if>
+<sc-if value="{{ e.isSub }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:12px;align-items:center"><sc-for list="{{ e.pairs }}" as="p" hint-placeholder-count="1"><span class="num" style="display:flex;align-items:center;gap:4px;font-weight:600;font-size:20px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg>{{ p.on }}<span style="width:4px"></span><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg>{{ p.off }}</span></sc-for></span></sc-if>
+<span class="num" style="font-weight:600;font-size:20px">{{ e.text }}</span>
+<span style="color:#6f747c;font-size:16px">{{ e.extra }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ h.showGoal }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Goal details" style="position:absolute;inset:0;background:#ffffff;border:2px solid #b5b1a4;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -12px 32px rgba(21,24,30,.18)">
+<div style="display:flex;align-items:center;justify-content:space-between;height:32px">
+<span class="num" style="font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Goal · {{ h.g.who }}</span>
+<span class="lbl">{{ h.g.hint }}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" class="field {{ h.g.scorerCls }}" onClick="{{ h.g.tapScorer }}"><span class="lbl" style="font-size:12px">Scored by</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ h.g.scorer }}</span></button>
+<button type="button" class="field {{ h.g.assistCls }}" onClick="{{ h.g.tapAssist }}"><span class="lbl" style="font-size:12px">Assist (optional)</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ h.g.assist }}</span></button>
+</div>
+<div class="" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ h.g.keys }}" as="k" hint-placeholder-count="12">
+<button type="button" class="{{ k.cls }}" onClick="{{ k.press }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;height:52px">
+<button type="button" class="btn ghost danger" style="padding:0 8px" onClick="{{ h.g.undo }}">Undo goal</button>
+<button type="button" class="btn ghost" style="padding:0 8px" onClick="{{ h.g.skip }}">{{ h.g.skipLabel }}</button>
+<button type="button" class="btn prim" style="padding:0 8px" onClick="{{ h.g.confirm }}">Confirm goal</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ h.showSub }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Substitution" style="position:absolute;inset:0;background:#ffffff;border:2px solid #b5b1a4;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -12px 32px rgba(21,24,30,.18)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px">
+<span class="num" style="font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">Substitution · {{ h.sb.who }}</span>
+<span class="lbl">{{ h.sb.hint }}</span>
+</div>
+<div style="display:flex;gap:8px;align-items:center;height:36px;overflow:hidden">
+<sc-for list="{{ h.sb.pairs }}" as="p" hint-placeholder-count="1">
+<button type="button" class="chip" style="height:36px" onClick="{{ p.remove }}" aria-label="Remove substitution {{ p.on }} for {{ p.off }}"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg><span>{{ p.on }}</span><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg><span>{{ p.off }}</span><span style="color:#6f747c;font-size:16px">✕</span></button>
+</sc-for>
+<span class="lbl" style="font-size:12px;color:#8a8f96">{{ h.sb.empty }}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" class="field {{ h.sb.offCls }}" onClick="{{ h.sb.tapOff }}"><span class="lbl" style="font-size:12px;display:flex;align-items:center;gap:6px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="Off"><path d="M0 0 H32 L16 28 Z" fill="#d92d20"></path></svg>Player off</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ h.sb.off }}</span></button>
+<button type="button" class="field {{ h.sb.onCls }}" onClick="{{ h.sb.tapOn }}"><span class="lbl" style="font-size:12px;display:flex;align-items:center;gap:6px"><svg width="14" height="12" viewBox="0 0 32 28" aria-label="On"><path d="M16 0 L32 28 H0 Z" fill="#1a7f37"></path></svg>Player on</span><span class="num" style="font-size:28px;font-weight:600;line-height:1.1">#{{ h.sb.on }}</span></button>
+</div>
+<div class="subkeys" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ h.sb.keys }}" as="k" hint-placeholder-count="12">
+<button type="button" class="{{ k.cls }}" onClick="{{ k.press }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;height:52px">
+<button type="button" class="btn ghost" onClick="{{ h.sb.cancel }}">Cancel</button>
+<button type="button" class="btn prim {{ h.sb.confirmCls }}" onClick="{{ h.sb.confirm }}">{{ h.sb.confirmLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ h.showCard }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Add card" style="position:absolute;inset:0;background:#ffffff;border:2px solid #b5b1a4;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -12px 32px rgba(21,24,30,.18)">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" class="seg yel {{ h.c.yelCls }}" style="height:40px" onClick="{{ h.c.setYellow }}">Yellow</button>
+<button type="button" class="seg red {{ h.c.redCls }}" style="height:40px" onClick="{{ h.c.setRed }}">Red</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;height:32px">
+<button type="button" class="seg {{ h.c.vCls }}" style="height:32px;font-size:14px" onClick="{{ h.c.setV }}">{{ h.c.vName }}</button>
+<button type="button" class="seg {{ h.c.hCls }}" style="height:32px;font-size:14px" onClick="{{ h.c.setH }}">{{ h.c.hName }}</button>
+</div>
+<div class="field active" style="height:60px;flex-direction:row;align-items:center;gap:8px;overflow:hidden">
+<sc-for list="{{ h.c.nums }}" as="n" hint-placeholder-count="2">
+<button type="button" class="chip" onClick="{{ n.remove }}" aria-label="Remove number {{ n.n }}"><span>#{{ n.n }}</span><sc-if value="{{ n.second }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:4px;font-size:12px;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;color:#d92d20"><span style="width:10px;height:14px;border-radius:2px;background:#d92d20"></span>RED</span></sc-if><span style="color:#6f747c;font-size:16px">✕</span></button>
+</sc-for>
+<span class="num" style="font-size:28px;font-weight:600;color:#15181e">#{{ h.c.cur }}</span>
+<span class="lbl" style="margin-left:auto;font-size:12px">{{ h.c.hint }}</span>
+</div>
+<div class="" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ h.c.keys }}" as="k" hint-placeholder-count="12">
+<button type="button" class="{{ k.cls }}" onClick="{{ k.press }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;height:52px">
+<button type="button" class="btn ghost" onClick="{{ h.c.cancel }}">Cancel</button>
+<button type="button" class="btn prim {{ h.c.confirmCls }}" onClick="{{ h.c.confirm }}"><sc-if value="{{ h.c.empty }}" hint-placeholder-val="{{ false }}"><span>Add a number</span></sc-if><sc-if value="{{ h.c.ready }}" hint-placeholder-val="{{ true }}"><span>Confirm</span><sc-if value="{{ h.c.hasY }}" hint-placeholder-val="{{ true }}"><span style="width:16px;height:22px;border-radius:4px;background:#f5c400"></span></sc-if><sc-if value="{{ h.c.hasR }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:22px;border-radius:4px;background:#d92d20"></span></sc-if><sc-if value="{{ h.c.hasS }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center"><span style="width:16px;height:22px;border-radius:4px;background:#f5c400"></span><span style="width:16px;height:22px;border-radius:4px;background:#d92d20;margin-left:-6px;box-shadow:0 0 0 2px #15181e"></span></span></sc-if></sc-if></button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+const PERIODS = [
+  { id: '1st', short: '1st', label: '1st half', start: 0 },
+  { id: 'ht', short: 'HT', label: 'Half time', start: 2700 },
+  { id: '2nd', short: '2nd', label: '2nd half', start: 2700 },
+  { id: 'et1', short: 'ET1', label: 'Extra time 1', start: 5400 },
+  { id: 'et2', short: 'ET2', label: 'Extra time 2', start: 6300 },
+  { id: 'pk', short: 'PKs', label: 'Penalties', start: null }
+];
+const DEFAULTS = {
+  vName: 'Visitor', hName: 'Home', vScore: 1, hScore: 2, vSubs: 2, hSubs: 3, /* remaining */
+  stoppage: 0, period: '2nd', seconds: 4692, running: false,
+  events: [
+    { id: 1, side: 'v', kind: 'goal', min: 12, nums: ['9'], assist: '11' },
+    { id: 2, side: 'h', kind: 'goal', min: 34, nums: ['7'], assist: '' },
+    { id: 3, side: 'v', kind: 'yellow', min: 58, nums: ['5'], assist: '' },
+    { id: 4, side: 'h', kind: 'goal', min: 61, nums: ['10'], assist: '4' },
+    { id: 5, side: 'h', kind: 'yellow', min: 70, nums: ['3', '8'], assist: '' }
+  ],
+  hist: [], sheet: null, clock: null, update: null, toast: '', pop: { v: 0, h: 0 }, stopTick: 0, nextId: 10
+};
+const SNAP = ['vScore', 'hScore', 'vSubs', 'hSubs', 'events', 'stoppage', 'period', 'seconds'];
+const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
+const fmt = (sec) => pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+
+class Component extends DCLogic {
+  S() { return Object.assign({}, DEFAULTS, this.state || {}); }
+
+  componentDidMount() {
+    this._t = setInterval(() => {
+      const s = this.S();
+      if (s.running) this.setState({ seconds: s.seconds + 1 });
+    }, 1000);
+    this._kd = (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT') return;
+      if (e.code === 'Space') { e.preventDefault(); this.toggleClock(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); this.undo(); }
+      else if (e.key === 'Escape') { this.setState({ sheet: null, clock: null }); }
+    };
+    window.addEventListener('keydown', this._kd);
+  }
+  componentWillUnmount() {
+    clearInterval(this._t); clearTimeout(this._tt);
+    window.removeEventListener('keydown', this._kd);
+  }
+
+  say(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  commit(label, patch) {
+    const s = this.S();
+    const snap = {};
+    SNAP.forEach((k) => { snap[k] = s[k]; });
+    this.setState(Object.assign({}, patch, { hist: s.hist.concat([{ label, snap }]).slice(-30) }));
+  }
+  undo() {
+    const s = this.S();
+    if (!s.hist.length) return;
+    const last = s.hist[s.hist.length - 1];
+    this.setState(Object.assign({}, last.snap, { hist: s.hist.slice(0, -1), sheet: null, update: null, running: false }));
+    this.say('Undid: ' + last.label);
+  }
+  showUpdate(u) {
+    this.setState({ update: null });
+    setTimeout(() => {
+      this.setState({ update: u });
+      clearTimeout(this._ut);
+      this._ut = setTimeout(() => { if (this.S().update === u) this.setState({ update: null }); }, 9000);
+    }, 60);
+  }
+  nameOf(s, side) { return (s[side + 'Name'] || (side === 'v' ? 'Visitor' : 'Home')); }
+  toggleClock() {
+    const s = this.S();
+    if (s.period === 'ht') {
+      this.commit('Start 2nd half', { period: '2nd', running: true, seconds: 2700, toast: '2nd half started' });
+      return;
+    }
+    if (s.period === 'pk') { this.say('No clock in penalties'); return; }
+    this.setState({ running: !s.running });
+  }
+
+  // ---- goals
+  goalPlus(side) {
+    const s = this.S();
+    const id = s.nextId;
+    const pop = Object.assign({}, s.pop); pop[side] = pop[side] + 1;
+    this.commit('Goal · ' + this.nameOf(s, side), {
+      [side + 'Score']: s[side + 'Score'] + 1,
+      events: s.events.concat([{ id, side, kind: 'goal', min: Math.floor(s.seconds / 60), nums: [], assist: '' }]),
+      sheet: { type: 'goal', side, id, step: 'scorer', scorer: '', assist: '' },
+      pop, nextId: id + 1
+    });
+  }
+  goalMinus(side) {
+    const s = this.S();
+    if (s[side + 'Score'] < 1) return;
+    let idx = -1;
+    s.events.forEach((e, i) => { if (e.side === side && e.kind === 'goal') idx = i; });
+    const events = idx < 0 ? s.events : s.events.filter((e, i) => i !== idx);
+    const pop = Object.assign({}, s.pop); pop[side] = pop[side] + 1;
+    this.commit('Goal removed · ' + this.nameOf(s, side), { [side + 'Score']: s[side + 'Score'] - 1, events, pop, sheet: null });
+  }
+  goalDigit(d) {
+    const sh = this.S().sheet;
+    if (!sh || sh.type !== 'goal') return;
+    const f = sh.step;
+    if (sh[f].length >= 2 || (sh[f] === '' && d === '0')) return;
+    this.setState({ sheet: Object.assign({}, sh, { [f]: sh[f] + d }) });
+  }
+  goalBack() {
+    const sh = this.S().sheet; const f = sh.step;
+    this.setState({ sheet: Object.assign({}, sh, { [f]: sh[f].slice(0, -1) }) });
+  }
+  goalFinish(withAssist) {
+    const s = this.S(); const sh = s.sheet;
+    const assist = withAssist ? sh.assist : '';
+    const events = s.events.map((e) => (e.id === sh.id ? Object.assign({}, e, { nums: sh.scorer ? [sh.scorer] : [], assist }) : e));
+    const ev = events.find((e) => e.id === sh.id);
+    this.setState({ events, sheet: null });
+    this.showUpdate({ kind: 'goal', side: sh.side, min: ev.min, scorer: sh.scorer || '–', assist });
+  }
+  goalOk() {
+    const sh = this.S().sheet;
+    if (sh.step === 'scorer') this.setState({ sheet: Object.assign({}, sh, { step: 'assist' }) });
+    else this.goalFinish(true);
+  }
+
+  // ---- cards
+  cardOpen(side, color) {
+    this.setState({ sheet: { type: 'card', side, color, nums: [], cur: '' } });
+  }
+  cardPatch(p) { this.setState({ sheet: Object.assign({}, this.S().sheet, p) }); }
+  cardDigit(d) {
+    const sh = this.S().sheet;
+    if (sh.cur.length >= 2 || (sh.cur === '' && d === '0')) return;
+    this.cardPatch({ cur: sh.cur + d });
+  }
+  cardAdd() {
+    const sh = this.S().sheet;
+    if (!sh.cur) return;
+    this.cardPatch({ nums: sh.nums.concat([sh.cur]), cur: '' });
+  }
+  flagsFor(s, side, list) {
+    const yellowed = new Set(); const sentOff = new Set();
+    s.events.filter((e) => e.side === side).forEach((e) => {
+      if (e.kind === 'yellow') e.nums.forEach((n) => yellowed.add(n));
+      if (e.kind === 'red' || e.kind === 'second') e.nums.forEach((n) => sentOff.add(n));
+    });
+    return list.map((n) => {
+      if (yellowed.has(n) && !sentOff.has(n)) { sentOff.add(n); return true; }
+      yellowed.add(n); return false;
+    });
+  }
+  cardConfirm() {
+    const s = this.S(); const sh = s.sheet;
+    const nums = sh.cur ? sh.nums.concat([sh.cur]) : sh.nums;
+    if (!nums.length) return;
+    const min = Math.floor(s.seconds / 60);
+    let id = s.nextId; const evs = []; const groups = [];
+    let label = sh.color === 'red' ? 'Red card' : 'Yellow card';
+    let toast = '';
+    if (sh.color === 'red') {
+      evs.push({ id: id++, side: sh.side, kind: 'red', min, nums, assist: '' });
+      groups.push({ kind: 'red', nums });
+    } else {
+      const flags = this.flagsFor(s, sh.side, nums);
+      const first = nums.filter((n, i) => !flags[i]);
+      const second = nums.filter((n, i) => flags[i]);
+      if (first.length) { evs.push({ id: id++, side: sh.side, kind: 'yellow', min, nums: first, assist: '' }); groups.push({ kind: 'yellow', nums: first }); }
+      if (second.length) {
+        evs.push({ id: id++, side: sh.side, kind: 'second', min, nums: second, assist: '' }); groups.push({ kind: 'second', nums: second });
+        label = 'Second yellow → red';
+        toast = second.map((n) => '#' + n).join(' ') + ' · second yellow → red card';
+      }
+    }
+    this.commit(label, Object.assign({ events: s.events.concat(evs), sheet: null, nextId: id }, toast ? { toast } : {}));
+    if (toast) { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: '' }), 3200); }
+    this.showUpdate({ kind: 'card', side: sh.side, min, groups });
+  }
+
+  // ---- substitutions
+  subOpen(side) { this.setState({ sheet: { type: 'sub', side, step: 'off', off: '', on: '', pairs: [] } }); }
+  subPatch(p) { this.setState({ sheet: Object.assign({}, this.S().sheet, p) }); }
+  subDigit(d) {
+    const sh = this.S().sheet; const f = sh.step;
+    if (sh[f].length >= 2 || (sh[f] === '' && d === '0')) return;
+    this.subPatch({ [f]: sh[f] + d });
+  }
+  subOk() {
+    const sh = this.S().sheet;
+    if (sh.step === 'off') { if (sh.off) this.subPatch({ step: 'on' }); return; }
+    if (sh.on && sh.off) this.subPatch({ pairs: sh.pairs.concat([{ on: sh.on, off: sh.off }]), off: '', on: '', step: 'off' });
+  }
+  subConfirm() {
+    const s = this.S(); const sh = s.sheet;
+    const pairs = (sh.on && sh.off) ? sh.pairs.concat([{ on: sh.on, off: sh.off }]) : sh.pairs;
+    if (!pairs.length) return;
+    const min = Math.floor(s.seconds / 60); const id = s.nextId;
+    this.commit('Substitution · ' + this.nameOf(s, sh.side), {
+      events: s.events.concat([{ id, side: sh.side, kind: 'sub', min, nums: [], pairs, assist: '' }]),
+      [sh.side + 'Subs']: Math.max(0, s[sh.side + 'Subs'] - pairs.length),
+      sheet: null, nextId: id + 1, pop: Object.assign({}, s.pop, { [sh.side + 's']: (s.pop[sh.side + 's'] || 0) + 1 })
+    });
+    this.showUpdate({ kind: 'sub', side: sh.side, min, pairs });
+  }
+
+  // ---- clock
+  openClock() { this.setState({ clock: { digits: '' }, sheet: null }); }
+  clockDisplay(c) {
+    const d = c.digits.padStart(4, '0');
+    return d.slice(0, -2) + ':' + d.slice(-2);
+  }
+  clockApply() {
+    const s = this.S(); const c = s.clock;
+    const d = c.digits.padStart(4, '0');
+    const m = parseInt(d.slice(0, -2), 10); const sec = Math.min(59, parseInt(d.slice(-2), 10));
+    const seconds = c.digits === '' ? s.seconds : m * 60 + sec;
+    this.commit('Clock set', { seconds, clock: null, toast: 'Clock set to ' + fmt(seconds) });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  setPeriod(p) {
+    const s = this.S();
+    const P = PERIODS.find((x) => x.id === p);
+    const patch = { period: p, running: false };
+    if (P.start !== null) patch.seconds = P.start;
+    patch.toast = P.label + (P.start !== null && p !== 'ht' ? ' · clock ready at ' + fmt(P.start) : '');
+    if (p === 'ht') patch.toast = 'Half time · clock stopped';
+    if (p === 'pk') patch.toast = 'Penalties';
+    this.commit('Period · ' + P.label, patch);
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  subStep(side, d) {
+    const s = this.S();
+    const next = Math.max(0, Math.min(5, s[side + 'Subs'] + d));
+    if (next === s[side + 'Subs']) return;
+    const pop = Object.assign({}, s.pop); pop[side + 's'] = (pop[side + 's'] || 0) + 1;
+    this.commit('Sub ' + (d > 0 ? '+1' : '−1') + ' · ' + this.nameOf(s, side), { [side + 'Subs']: next, pop });
+  }
+  stop(delta) {
+    const s = this.S();
+    const n = Math.max(0, Math.min(15, s.stoppage + delta));
+    if (n === s.stoppage) return;
+    this.commit('Stoppage', { stoppage: n, stopTick: s.stopTick + 1 });
+  }
+
+  renderVals() {
+    const s = this.S();
+    const self = this;
+    const mkKeys = (onDigit, onBack, last) => {
+      const keys = [];
+      for (let d = 1; d <= 9; d++) keys.push({ label: '' + d, cls: 'key', press: () => onDigit('' + d) });
+      keys.push({ label: '⌫', cls: 'key fn', press: onBack });
+      keys.push({ label: '0', cls: 'key', press: () => onDigit('0') });
+      keys.push(last);
+      return keys;
+    };
+    const col = (k) => {
+      const sh = s.sheet;
+      const used = s[k + 'Subs'];
+      const evs = s.events.filter((e) => e.side === k).slice(-5).reverse();
+      const name = self.nameOf(s, k);
+      const popN = s.pop[k];
+      const g = {}; const c = {};
+      const showGoal = !!(sh && sh.type === 'goal' && sh.side === k);
+      const showCard = !!(sh && sh.type === 'card' && sh.side === k);
+      const showSub = !!(sh && sh.type === 'sub' && sh.side === k);
+      const sb = {};
+      if (showGoal) {
+        const atS = sh.step === 'scorer';
+        Object.assign(g, {
+          who: name, hint: atS ? 'Step 1 of 2 · scorer' : 'Step 2 of 2 · assist',
+          scorer: sh.scorer || '–', assist: sh.assist || '–',
+          scorerCls: atS ? 'active' : '', assistCls: atS ? '' : 'active',
+          tapScorer: () => self.setState({ sheet: Object.assign({}, sh, { step: 'scorer' }) }),
+          tapAssist: () => self.setState({ sheet: Object.assign({}, sh, { step: 'assist' }) }),
+          keys: mkKeys((d) => self.goalDigit(d), () => self.goalBack(), { label: atS ? 'Next ›' : 'Done', cls: 'key ok', press: () => self.goalOk() }),
+          undo: () => self.undo(),
+          skipLabel: atS ? 'Skip details' : 'No assist',
+          skip: () => (atS ? self.setState({ sheet: null }) : self.goalFinish(false)),
+          confirm: () => self.goalFinish(true)
+        });
+      }
+      if (showCard) {
+        const flags = sh.color === 'yellow' ? self.flagsFor(s, sh.side, sh.nums.concat(sh.cur ? [sh.cur] : [])) : [];
+        const nums = sh.nums.map((n, i) => ({ n, second: !!flags[i], remove: () => self.cardPatch({ nums: sh.nums.filter((x, j) => j !== i) }) }));
+        const total = sh.nums.length + (sh.cur ? 1 : 0);
+        const nSecond = flags.filter(Boolean).length; const nFirst = total - nSecond;
+        Object.assign(c, {
+          yelCls: sh.color === 'yellow' ? 'on' : '', redCls: sh.color === 'red' ? 'on' : '',
+          setYellow: () => self.cardPatch({ color: 'yellow' }), setRed: () => self.cardPatch({ color: 'red' }),
+          vName: self.nameOf(s, 'v'), hName: self.nameOf(s, 'h'),
+          vCls: sh.side === 'v' ? 'on' : '', hCls: sh.side === 'h' ? 'on' : '',
+          setV: () => self.cardPatch({ side: 'v' }), setH: () => self.cardPatch({ side: 'h' }),
+          nums, cur: sh.cur || '–',
+          hint: (sh.cur && flags[sh.nums.length]) ? '2nd yellow → RED' : (total ? 'Add more or confirm' : 'Enter jersey #'),
+          keys: mkKeys((d) => self.cardDigit(d), () => (sh.cur ? self.cardPatch({ cur: sh.cur.slice(0, -1) }) : self.cardPatch({ nums: sh.nums.slice(0, -1) })), { label: '+ Add', cls: 'key ok', press: () => self.cardAdd() }),
+          cancel: () => self.setState({ sheet: null }),
+          confirmCls: total ? '' : 'dis',
+          empty: !total, ready: total > 0, hasY: sh.color === 'yellow' && nFirst > 0, hasR: sh.color === 'red', hasS: sh.color === 'yellow' && nSecond > 0,
+          confirm: () => self.cardConfirm()
+        });
+      }
+      if (showSub) {
+        const atOff = sh.step === 'off';
+        const cur = !!(sh.on && sh.off);
+        const total = sh.pairs.length + (cur ? 1 : 0);
+        Object.assign(sb, {
+          who: name, hint: used + ' left · ' + (atOff ? 'off first' : 'then on'),
+          pairs: sh.pairs.map((p, i) => ({ on: p.on, off: p.off, remove: () => self.subPatch({ pairs: sh.pairs.filter((x, j) => j !== i) }) })),
+          empty: sh.pairs.length ? '' : 'No pairs yet',
+          off: sh.off || '–', on: sh.on || '–',
+          offCls: atOff ? 'active' : '', onCls: atOff ? '' : 'active',
+          tapOff: () => self.subPatch({ step: 'off' }), tapOn: () => self.subPatch({ step: 'on' }),
+          keys: mkKeys((d) => self.subDigit(d), () => { const f = sh.step; if (sh[f]) self.subPatch({ [f]: sh[f].slice(0, -1) }); else if (f === 'on') self.subPatch({ step: 'off' }); else self.subPatch({ pairs: sh.pairs.slice(0, -1) }); }, { label: atOff ? 'Next ›' : '+ Add pair', cls: 'key ok', press: () => self.subOk() }),
+          cancel: () => self.setState({ sheet: null }),
+          confirmCls: total ? '' : 'dis',
+          confirmLabel: total ? 'Confirm ' + total + (total > 1 ? ' substitutions' : ' substitution') : 'Add a pair',
+          confirm: () => self.subConfirm()
+        });
+      }
+      return {
+        name, score: s[k + 'Score'],
+        popCls: popN ? (popN % 2 ? 'pop-a' : 'pop-b') : '',
+        onName: (e) => self.setState({ [k + 'Name']: e.target.value }),
+        plus: () => self.goalPlus(k), minus: () => self.goalMinus(k),
+        card: () => self.cardOpen(k, 'yellow'),
+        subs: used, subCls: (s.pop[k + 's'] || 0) ? ((s.pop[k + 's'] % 2) ? 'pop-a' : 'pop-b') : '',
+        onSubs: (e) => { const d = String(e.target.value).replace(/\D/g, '').slice(0, 2); self.setState({ [k + 'Subs']: d === '' ? 0 : parseInt(d, 10) }); },
+        subSelect: (e) => { try { e.target.select(); } catch (x) {} },
+        subOpen: () => self.subOpen(k),
+        pips: Array.from({ length: Math.max(5, used) }, (x, i) => ({ n: i + 1, cls: i < used ? 'on' : '' })),
+        log: evs.map((e) => ({
+          min: e.min + '′', isGoal: e.kind === 'goal', isYellow: e.kind === 'yellow', isRed: e.kind === 'red', isSecond: e.kind === 'second', isSub: e.kind === 'sub', pairs: e.pairs || [],
+          text: e.kind === 'sub' ? '' : (e.nums.length ? e.nums.map((n) => '#' + n).join(' ') : (e.kind === 'goal' ? '#–' : '')),
+          extra: e.kind === 'goal' && e.assist ? 'A #' + e.assist : ''
+        })),
+        showGoal, showCard, showSub, g, c, sb,
+        reds: [].concat.apply([], s.events.filter((e) => e.side === k && (e.kind === 'red' || e.kind === 'second')).map((e) => e.nums)).map((n) => ({ n }))
+      };
+    };
+    const up = s.update;
+    const upVm = (k) => {
+      if (!up || up.side !== k) return { up: null };
+      return { up: {
+        min: up.min + '′', isGoal: up.kind === 'goal', isSub: up.kind === 'sub', pairs: up.pairs || [], isCard: up.kind !== 'goal' && up.kind !== 'sub',
+        scorer: up.scorer, assist: up.assist, aLabel: up.assist ? 'A' : '',
+        groups: (up.groups || []).map((g) => ({ isY: g.kind === 'yellow', isR: g.kind === 'red', isS: g.kind === 'second', nums: g.nums.map((n) => ({ n })) }))
+      } };
+    };
+    const P = PERIODS.find((x) => x.id === s.period);
+    const paused = !s.running;
+    const stoppageOn = s.stoppage > 0 && (s.period === '1st' || s.period === '2nd' || s.period === 'et1' || s.period === 'et2');
+    const c = s.clock;
+    const lastH = s.hist.length ? s.hist[s.hist.length - 1] : null;
+    return {
+      v: col('v'), h: col('h'),
+      upL: upVm('v'), upR: upVm('h'),
+      live: {
+        clock: fmt(s.seconds), running: s.running, paused,
+        startLabel: s.period === 'ht' ? 'START 2ND HALF' : (s.seconds === 0 || s.seconds === P.start ? 'START CLOCK' : 'RESUME CLOCK'),
+        status: s.running ? 'Running' : 'Paused',
+        dot: s.running ? '#1a7f37' : '#6f747c', dotCls: s.running ? 'live' : '',
+        periodLabel: P.label,
+        pill: stoppageOn, pillText: '+' + s.stoppage + '′'
+      },
+      periods: PERIODS.map((p) => ({ short: p.short, cls: p.id === s.period ? 'on' : '', tap: () => self.setPeriod(p.id) })),
+      stopLabel: s.stoppage ? '+' + s.stoppage + '′' : 'off',
+      stopCls: s.stopTick % 2 ? 'pop-a' : (s.stopTick ? 'pop-b' : ''),
+      stopInc: () => self.stop(1), stopDec: () => self.stop(-1),
+      openClock: () => self.openClock(),
+      toggleClock: () => self.toggleClock(),
+      clock: c ? {
+        open: true, display: self.clockDisplay(c),
+        presets: [['00:00', 0], ['45:00', 2700], ['90:00', 5400], ['105:00', 6300]].map((p) => ({
+          label: p[0], tap: () => self.setState({ clock: { digits: p[0].replace(':', '').replace(/^0+/, '') } })
+        })),
+        keys: mkKeys((d) => self.setState({ clock: { digits: (c.digits + d).replace(/^0+/, '').slice(-5) } }), () => self.setState({ clock: { digits: c.digits.slice(0, -1) } }),
+          { label: '00', cls: 'key fn', press: () => self.setState({ clock: { digits: (c.digits + '00').replace(/^0+/, '').slice(-5) } }) }),
+        cancel: () => self.setState({ clock: null }),
+        apply: () => self.clockApply()
+      } : { open: false, display: '', presets: [], keys: [], cancel: () => {}, apply: () => {} },
+      toast: s.toast,
+      undoLabel: lastH ? 'Undo · ' + lastH.label : 'Nothing to undo',
+      undoCls: lastH ? '' : 'dis',
+      undo: () => self.undo()
+    };
+  }
+}
+
+</script>
+</body>
+</html>

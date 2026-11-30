@@ -1,0 +1,428 @@
+{
+  "artboards": [
+    {
+      "file": "UpdateYellowDark.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 784,
+      "title": "Yellow card (dark)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateYellowLight.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 784,
+      "title": "Yellow card (light)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateSubDark.dc.html",
+      "x": 0,
+      "y": 904,
+      "w": 1280,
+      "h": 784,
+      "title": "Substitution (dark)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateSubLight.dc.html",
+      "x": 1360,
+      "y": 904,
+      "w": 1280,
+      "h": 784,
+      "title": "Substitution (light)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateGoalDark.dc.html",
+      "x": 0,
+      "y": 1808,
+      "w": 1280,
+      "h": 784,
+      "title": "Goal with assist (dark)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateGoalLight.dc.html",
+      "x": 1360,
+      "y": 1808,
+      "w": 1280,
+      "h": 784,
+      "title": "Goal with assist (light)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateYellowMultiDark.dc.html",
+      "x": 3236,
+      "y": 0,
+      "w": 1280,
+      "h": 784,
+      "title": "Multiple yellow cards (dark)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateYellowMultiLight.dc.html",
+      "x": 4596,
+      "y": 0,
+      "w": 1280,
+      "h": 784,
+      "title": "Multiple yellow cards (light)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateSubTripleDark.dc.html",
+      "x": 3236,
+      "y": 904,
+      "w": 1280,
+      "h": 784,
+      "title": "Triple substitution (dark)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateSubTripleLight.dc.html",
+      "x": 4596,
+      "y": 904,
+      "w": 1280,
+      "h": 784,
+      "title": "Triple substitution (light)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "FootballDark.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Dark (default)",
+      "page": "page-1"
+    },
+    {
+      "file": "FootballLight.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Light (Throttle-based)",
+      "page": "page-1"
+    },
+    {
+      "file": "FootballMinimalDark.dc.html",
+      "x": 0,
+      "y": 840,
+      "w": 1280,
+      "h": 720,
+      "title": "Minimal Dark",
+      "page": "page-1"
+    },
+    {
+      "file": "FootballMinimalLight.dc.html",
+      "x": 1360,
+      "y": 840,
+      "w": 1280,
+      "h": 720,
+      "title": "Minimal Light",
+      "page": "page-1"
+    },
+    {
+      "file": "FootballRedCardsDark.dc.html",
+      "x": 2995,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Dark + red cards",
+      "page": "page-1"
+    },
+    {
+      "file": "FootballRedCardsLight.dc.html",
+      "x": 4355,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Light + red cards",
+      "page": "page-1"
+    },
+    {
+      "file": "ControlFootballDark.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Scorer console · Football (dark)",
+      "page": "page-4",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateSecondYellowDark.dc.html",
+      "x": 3236,
+      "y": 1808,
+      "w": 1280,
+      "h": 784,
+      "title": "Second yellow → red (dark)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "UpdateSecondYellowLight.dc.html",
+      "x": 4596,
+      "y": 1808,
+      "w": 1280,
+      "h": 784,
+      "title": "Second yellow → red (light)",
+      "page": "page-3",
+      "is_interactive": true
+    },
+    {
+      "file": "ControlFootballLight.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Scorer console · Football (light)",
+      "page": "page-4",
+      "is_interactive": true
+    },
+    {
+      "file": "VolleyballDark.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Volleyball Dark",
+      "page": "page-2"
+    },
+    {
+      "file": "VolleyballLight.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Volleyball Light",
+      "page": "page-2"
+    },
+    {
+      "file": "VolleyballMinimalDark.dc.html",
+      "x": 0,
+      "y": 840,
+      "w": 1280,
+      "h": 720,
+      "title": "Volleyball minimal (dark)",
+      "page": "page-2"
+    },
+    {
+      "file": "VolleyballMinimalLight.dc.html",
+      "x": 1360,
+      "y": 840,
+      "w": 1280,
+      "h": 720,
+      "title": "Volleyball minimal (light)",
+      "page": "page-2"
+    },
+    {
+      "file": "VolleyballPointDark.dc.html",
+      "x": 2979,
+      "y": 840,
+      "w": 1280,
+      "h": 784,
+      "title": "Point + serve change (dark)",
+      "page": "page-2",
+      "is_interactive": true
+    },
+    {
+      "file": "VolleyballPointLight.dc.html",
+      "x": 4339,
+      "y": 840,
+      "w": 1280,
+      "h": 784,
+      "title": "Point + serve change (light)",
+      "page": "page-2",
+      "is_interactive": true
+    },
+    {
+      "file": "VolleyballSetWinDark.dc.html",
+      "x": 6128,
+      "y": 840,
+      "w": 1280,
+      "h": 784,
+      "title": "Set win, reset + serve (dark)",
+      "page": "page-2",
+      "is_interactive": true
+    },
+    {
+      "file": "VolleyballSetWinLight.dc.html",
+      "x": 7488,
+      "y": 840,
+      "w": 1280,
+      "h": 784,
+      "title": "Set win, reset + serve (light)",
+      "page": "page-2",
+      "is_interactive": true
+    },
+    {
+      "file": "ControlFootballSettingsDark.dc.html",
+      "x": 0,
+      "y": 880,
+      "w": 1280,
+      "h": 800,
+      "title": "Settings · Football (dark)",
+      "page": "page-4",
+      "is_interactive": true
+    },
+    {
+      "file": "ControlFootballSettingsLight.dc.html",
+      "x": 1360,
+      "y": 880,
+      "w": 1280,
+      "h": 800,
+      "title": "Settings · Football (light)",
+      "page": "page-4",
+      "is_interactive": true
+    },
+    {
+      "file": "SportSelectDark.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Sport selection (dark)",
+      "page": "page-5",
+      "is_interactive": true
+    },
+    {
+      "file": "SportSelectLight.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Sport selection (light)",
+      "page": "page-5",
+      "is_interactive": true
+    },
+    {
+      "file": "SemioticsDark.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "App icons (dark)",
+      "page": "page-6"
+    },
+    {
+      "file": "SemioticsLight.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "App icons (light)",
+      "page": "page-6"
+    },
+    {
+      "file": "SemioticsKitDark.dc.html",
+      "x": 0,
+      "y": 880,
+      "w": 1280,
+      "h": 800,
+      "title": "Logo kit (dark)",
+      "page": "page-6"
+    },
+    {
+      "file": "SemioticsKitLight.dc.html",
+      "x": 1360,
+      "y": 880,
+      "w": 1280,
+      "h": 800,
+      "title": "Logo kit (light)",
+      "page": "page-6"
+    },
+    {
+      "file": "SemioticsMotionDark.dc.html",
+      "x": 0,
+      "y": 1760,
+      "w": 1280,
+      "h": 800,
+      "title": "Animated icon (dark)",
+      "page": "page-6",
+      "is_interactive": true
+    },
+    {
+      "file": "SemioticsMotionLight.dc.html",
+      "x": 1360,
+      "y": 1760,
+      "w": 1280,
+      "h": 800,
+      "title": "Animated icon (light)",
+      "page": "page-6",
+      "is_interactive": true
+    },
+    {
+      "file": "SemioticsStatesDark.dc.html",
+      "x": 0,
+      "y": 2640,
+      "w": 1280,
+      "h": 800,
+      "title": "Favicon states (dark)",
+      "page": "page-6"
+    },
+    {
+      "file": "SemioticsStatesLight.dc.html",
+      "x": 1360,
+      "y": 2640,
+      "w": 1280,
+      "h": 800,
+      "title": "Favicon states (light)",
+      "page": "page-6"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 2640,
+      "text": "Libero: football scoreboard",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "page-5",
+      "name": "Sport selection"
+    },
+    {
+      "id": "page-1",
+      "name": "Football (soccer)"
+    },
+    {
+      "id": "page-2",
+      "name": "Volleyball"
+    },
+    {
+      "id": "page-3",
+      "name": "Football updates"
+    },
+    {
+      "id": "page-4",
+      "name": "Control panel"
+    },
+    {
+      "id": "page-6",
+      "name": "Semiotics"
+    }
+  ]
+}
