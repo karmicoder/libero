@@ -3,6 +3,7 @@ import type { MatchStore } from '../match/MatchStore'
 
 /** What every sport's scorer console receives from the match host. */
 export interface ConsoleProps<State, Action, Message> {
+  sportId: string
   store: MatchStore<State, Action, Message>
   /** At least one scoreboard window is connected. */
   boardConnected: boolean

@@ -1,105 +1,15 @@
 import { BoardStage } from '../../../boards/BoardStage'
 import type { BoardProps } from '../../../boards/registry'
-import { useBanner } from '../../../boards/useBanner'
-import { RollingNumber } from '../../../motion/RollingNumber'
-import { matchWinner, setsWon } from '../rules'
+import { matchWinner } from '../rules'
 import type { TeamSide, VolleyballMessage, VolleyballState } from '../state'
-import { SetBanner } from './SetBanner'
-import {
-  useBoardTransitions,
-  type BoardTransitions,
-} from './useBoardTransitions'
+import { TeamScore } from './TeamScore'
+import { useBoardTransitions } from './useBoardTransitions'
+import { VolleyballBanner } from './VolleyballBanner'
 import styles from './VolleyballBoard.module.css'
-
-/** A set win is the only banner, so it holds shorter than football's. */
-const BANNER_TIMING = { holdMs: 5_000 }
 
 const SIDE_LABEL: Record<TeamSide, string> = {
   visitor: 'Visitor',
   home: 'Home',
-}
-
-function Team({
-  side,
-  state,
-  transitions,
-}: {
-  side: TeamSide
-  state: VolleyballState
-  transitions: BoardTransitions
-}) {
-  const name = state.teams[side].name || SIDE_LABEL[side]
-  const won = setsWon(state)[side]
-  const finished = state.status === 'finished'
-  const winner = matchWinner(state) === side
-  const serving = state.serving === side && !finished
-  const { gen, ghost, popped, serveFrom } = transitions
-  // The pip that just filled is the one at index won - 1.
-  const popping = popped.includes(side)
-  const other = side === 'visitor' ? 'home' : 'visitor'
-  const sideClass = side === 'visitor' ? styles.serveVisitor : styles.serveHome
-
-  return (
-    <section className={styles.team} aria-label={`${SIDE_LABEL[side]} team`}>
-      <h2 className={winner ? styles.winnerName : styles.name}>{name}</h2>
-      {/* A finished match has no live set: the sets won stand in its place. */}
-      <p
-        className={styles.score}
-        aria-label={`${SIDE_LABEL[side]} ${finished ? 'sets won' : 'score'}`}
-      >
-        <RollingNumber value={finished ? won : state.current[side]} />
-        {ghost && (
-          // Drawn from the closed set over the truthful reset digits; a newer
-          // change drops it (see useBoardTransitions).
-          <span
-            key={gen}
-            className={
-              ghost[side] > ghost[other] ? styles.ghostWon : styles.ghost
-            }
-            aria-hidden="true"
-          >
-            {ghost[side]}
-          </span>
-        )}
-      </p>
-      <p className={styles.sets}>
-        <span className={styles.label}>Sets</span>
-        <span
-          className={styles.pips}
-          role="img"
-          aria-label={`${won} of ${state.config.setsToWin} sets won`}
-        >
-          {Array.from({ length: state.config.setsToWin }, (_, i) => (
-            <span
-              key={i === won - 1 && popping ? `${i}:${gen}` : i}
-              className={
-                i < won
-                  ? i === won - 1 && popping
-                    ? styles.pipPop
-                    : styles.pipWon
-                  : styles.pip
-              }
-            />
-          ))}
-        </span>
-      </p>
-      {serving && (
-        <span
-          key={serveFrom === null ? 'still' : `in:${gen}`}
-          className={`${serveFrom === null ? styles.serve : styles.serveIn} ${sideClass}`}
-          role="img"
-          aria-label="Serving"
-        />
-      )}
-      {serveFrom === side && !finished && (
-        <span
-          key={`out:${gen}`}
-          className={`${styles.serveOut} ${sideClass}`}
-          aria-hidden="true"
-        />
-      )}
-    </section>
-  )
 }
 
 export function VolleyballBoard({
@@ -107,7 +17,6 @@ export function VolleyballBoard({
   connected,
   subscribeNotices,
 }: BoardProps<VolleyballState, VolleyballMessage>) {
-  const banner = useBanner(subscribeNotices, undefined, BANNER_TIMING)
   const transitions = useBoardTransitions(state)
   const finished = state.status === 'finished'
   const winner = matchWinner(state)
@@ -122,21 +31,15 @@ export function VolleyballBoard({
       connected={connected}
       gridClassName={styles.board}
       banner={
-        banner &&
-        banner.notice.type === 'set-won' && (
-          <SetBanner
-            key={banner.key}
-            notice={banner.notice}
-            phase={banner.phase}
-            names={{
-              visitor: state.teams.visitor.name || SIDE_LABEL.visitor,
-              home: state.teams.home.name || SIDE_LABEL.home,
-            }}
-          />
-        )
+        <VolleyballBanner state={state} subscribeNotices={subscribeNotices} />
       }
     >
-      <Team side="visitor" state={state} transitions={transitions} />
+      <TeamScore
+        side="visitor"
+        state={state}
+        transitions={transitions}
+        showSetsLabel
+      />
 
       <section className={styles.centre} aria-label="Set">
         <h2 className={styles.label}>{finished ? 'Match over' : 'Set'}</h2>
@@ -160,7 +63,12 @@ export function VolleyballBoard({
         )}
       </section>
 
-      <Team side="home" state={state} transitions={transitions} />
+      <TeamScore
+        side="home"
+        state={state}
+        transitions={transitions}
+        showSetsLabel
+      />
     </BoardStage>
   )
 }
