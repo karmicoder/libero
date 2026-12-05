@@ -1,16 +1,12 @@
 import { BoardStage } from '../../../boards/BoardStage'
 import type { BoardProps } from '../../../boards/registry'
 import { matchWinner } from '../rules'
-import type { TeamSide, VolleyballMessage, VolleyballState } from '../state'
+import type { VolleyballMessage, VolleyballState } from '../state'
+import { displayName } from './labels'
 import { TeamScore } from './TeamScore'
 import { useBoardTransitions } from './useBoardTransitions'
 import { VolleyballBanner } from './VolleyballBanner'
 import styles from './VolleyballBoard.module.css'
-
-const SIDE_LABEL: Record<TeamSide, string> = {
-  visitor: 'Visitor',
-  home: 'Home',
-}
 
 export function VolleyballBoard({
   state,
@@ -45,9 +41,7 @@ export function VolleyballBoard({
         <h2 className={styles.label}>{finished ? 'Match over' : 'Set'}</h2>
         <p className={styles.setNumber}>{setNumber}</p>
         {finished && winner && (
-          <p className={styles.final}>
-            {state.teams[winner].name || SIDE_LABEL[winner]} wins
-          </p>
+          <p className={styles.final}>{displayName(state, winner)} wins</p>
         )}
         {state.completed.length > 0 && (
           <ol className={styles.results} aria-label="Completed sets">

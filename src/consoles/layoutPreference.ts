@@ -4,15 +4,9 @@
  * only means the next board opens with the sport's default layout.
  */
 
-const keyFor = (sportId: string) => `libero:board-layout:${sportId}`
+import { defaultStorage } from '../guardedStorage'
 
-function defaultStorage(): Storage | undefined {
-  try {
-    return globalThis.localStorage
-  } catch {
-    return undefined
-  }
-}
+const keyFor = (sportId: string) => `libero:board-layout:${sportId}`
 
 export function loadLayoutChoice(
   sportId: string,

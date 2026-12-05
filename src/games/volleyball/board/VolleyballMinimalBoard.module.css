@@ -15,11 +15,11 @@
   --pip-gap: calc(var(--u) * 20);
   --sets-margin: calc(var(--u) * 24);
   --serve-size: calc(var(--u) * 56);
-  --serve-top: calc(var(--u) * 313);
+  --serve-top: calc(var(--u) * 300);
   --serve-visitor-start: calc(var(--u) * 30);
   --serve-home-start: calc(var(--u) * 1194);
   --slot-height: calc(var(--u) * 100);
-  --slot-margin: calc(var(--u) * 40);
+  --slot-margin: 0;
 
   display: grid;
   grid-template-columns:
@@ -28,7 +28,10 @@
   grid-template-rows: 1fr auto;
   column-gap: calc(var(--u) * 16);
   align-items: center;
-  padding: calc(var(--u) * 40) var(--pad) calc(var(--u) * 24);
+  /* The artboard has no banner slot; the deeper top padding keeps the teams
+     over the same part of the stage while the bottom rows hold the banner
+     and the wordmark. */
+  padding: calc(var(--u) * 96) var(--pad) calc(var(--u) * 40);
 }
 
 .visitor {

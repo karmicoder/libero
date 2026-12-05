@@ -22,14 +22,7 @@
   white-space: nowrap;
 }
 
-.winnerName {
-  max-inline-size: 100%;
-  overflow: hidden;
-  font-size: var(--name-size);
-  letter-spacing: 0.08em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
+.winner {
   color: var(--brand);
 }
 

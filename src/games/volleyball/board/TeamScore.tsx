@@ -1,13 +1,9 @@
 import { RollingNumber } from '../../../motion/RollingNumber'
 import { matchWinner, setsWon } from '../rules'
 import type { TeamSide, VolleyballState } from '../state'
+import { displayName, otherSide, SIDE_LABEL } from './labels'
 import type { BoardTransitions } from './useBoardTransitions'
 import styles from './TeamScore.module.css'
-
-const SIDE_LABEL: Record<TeamSide, string> = {
-  visitor: 'Visitor',
-  home: 'Home',
-}
 
 /**
  * One team's column, shared by the full and minimal boards. The board's grid
@@ -28,7 +24,7 @@ export function TeamScore({
   showSetsLabel?: boolean
   className?: string
 }) {
-  const name = state.teams[side].name || SIDE_LABEL[side]
+  const name = displayName(state, side)
   const won = setsWon(state)[side]
   const finished = state.status === 'finished'
   const winner = matchWinner(state) === side
@@ -36,7 +32,7 @@ export function TeamScore({
   const { gen, ghost, popped, serveFrom } = transitions
   // The pip that just filled is the one at index won - 1.
   const popping = popped.includes(side)
-  const other = side === 'visitor' ? 'home' : 'visitor'
+  const other = otherSide(side)
   const sideClass = side === 'visitor' ? styles.serveVisitor : styles.serveHome
 
   return (
@@ -44,7 +40,9 @@ export function TeamScore({
       className={[styles.team, className].filter(Boolean).join(' ')}
       aria-label={`${SIDE_LABEL[side]} team`}
     >
-      <h2 className={winner ? styles.winnerName : styles.name}>{name}</h2>
+      <h2 className={winner ? `${styles.name} ${styles.winner}` : styles.name}>
+        {name}
+      </h2>
       {/* A finished match has no live set: the sets won stand in its place. */}
       <p
         className={styles.score}

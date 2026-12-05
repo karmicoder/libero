@@ -59,6 +59,7 @@ const serve = (i: number) =>
   screen.getAllByRole('button', { name: /^Serve/ })[i]
 
 describe('VolleyballConsole', () => {
+  beforeEach(() => localStorage.clear())
   afterEach(() => vi.useRealTimers())
 
   describe('scoring', () => {

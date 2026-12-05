@@ -1,14 +1,10 @@
 import { useBanner } from '../../../boards/useBanner'
-import type { TeamSide, VolleyballMessage, VolleyballState } from '../state'
+import type { VolleyballMessage, VolleyballState } from '../state'
+import { displayName } from './labels'
 import { SetBanner } from './SetBanner'
 
 /** A set win is the only banner, so it holds shorter than football's. */
 const BANNER_TIMING = { holdMs: 5_000 }
-
-const SIDE_LABEL: Record<TeamSide, string> = {
-  visitor: 'Visitor',
-  home: 'Home',
-}
 
 /** The set-won banner, shared by the full and minimal boards. */
 export function VolleyballBanner({
@@ -28,8 +24,8 @@ export function VolleyballBanner({
       notice={banner.notice}
       phase={banner.phase}
       names={{
-        visitor: state.teams.visitor.name || SIDE_LABEL.visitor,
-        home: state.teams.home.name || SIDE_LABEL.home,
+        visitor: displayName(state, 'visitor'),
+        home: displayName(state, 'home'),
       }}
     />
   )

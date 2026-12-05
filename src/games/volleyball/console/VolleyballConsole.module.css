@@ -65,16 +65,9 @@
 }
 
 .layoutSelect {
-  flex: none;
-  min-block-size: var(--size-touch);
-  padding-inline: var(--space-3);
-  border: var(--border-width) solid var(--border-tile-hover);
-  border-radius: var(--radius-button);
-  background: transparent;
-  color: inherit;
+  composes: topButton;
   font: inherit;
   font-weight: 700;
-  transition: background var(--duration-fast);
 }
 
 .layoutSelect:hover {
