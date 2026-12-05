@@ -2,6 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { registerBuiltinBoards } from '../../../boards/builtin'
 import { registerBuiltinEngines } from '../../../engines/builtin'
 import { EngineRegistry } from '../../../engines/registry'
 import { MatchStore } from '../../../match/MatchStore'
@@ -34,6 +35,7 @@ function setup(prepare?: (state: VolleyballState) => VolleyballState) {
   render(
     <MemoryRouter>
       <VolleyballConsole
+        sportId="volleyball"
         store={store}
         boardConnected={false}
         boardPath="/match/volleyball/board"
@@ -57,6 +59,7 @@ const serve = (i: number) =>
   screen.getAllByRole('button', { name: /^Serve/ })[i]
 
 describe('VolleyballConsole', () => {
+  beforeEach(() => localStorage.clear())
   afterEach(() => vi.useRealTimers())
 
   describe('scoring', () => {
@@ -464,6 +467,57 @@ describe('VolleyballConsole', () => {
       await user.click(screen.getByRole('button', { name: 'Cancel' }))
       expect(store.getState().config).toEqual(defaultVolleyballConfig())
       expect(point('Home')).toBeInTheDocument()
+    })
+  })
+
+  describe('scoreboard layout', () => {
+    beforeEach(() => {
+      localStorage.clear()
+      registerBuiltinBoards()
+    })
+
+    it('lists the registered layouts and remembers the choice', async () => {
+      setup()
+      const user = userEvent.setup()
+      const select = screen.getByRole('combobox', {
+        name: 'Scoreboard layout',
+      })
+      expect(select).toHaveValue('full')
+      expect(
+        within(select)
+          .getAllByRole('option')
+          .map((option) => option.textContent),
+      ).toEqual(['Full', 'Minimal'])
+
+      await user.selectOptions(select, 'minimal')
+      expect(localStorage.getItem('libero:board-layout:volleyball')).toBe(
+        'minimal',
+      )
+      expect(
+        screen.getByRole('link', { name: 'Open scoreboard' }),
+      ).toHaveAttribute('href', '/match/volleyball/board?layout=minimal')
+    })
+
+    it('opens the remembered layout', () => {
+      localStorage.setItem('libero:board-layout:volleyball', 'minimal')
+      setup()
+      expect(
+        screen.getByRole('combobox', { name: 'Scoreboard layout' }),
+      ).toHaveValue('minimal')
+      expect(
+        screen.getByRole('link', { name: 'Open scoreboard' }),
+      ).toHaveAttribute('href', '/match/volleyball/board?layout=minimal')
+    })
+
+    it('falls back to the default for a layout that no longer exists', () => {
+      localStorage.setItem('libero:board-layout:volleyball', 'neon')
+      setup()
+      expect(
+        screen.getByRole('combobox', { name: 'Scoreboard layout' }),
+      ).toHaveValue('full')
+      expect(
+        screen.getByRole('link', { name: 'Open scoreboard' }),
+      ).toHaveAttribute('href', '/match/volleyball/board')
     })
   })
 

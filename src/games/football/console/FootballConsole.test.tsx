@@ -33,6 +33,7 @@ function setup(
   render(
     <MemoryRouter>
       <FootballConsole
+        sportId="football"
         store={store}
         boardConnected={boardConnected}
         boardPath="/match/football/board"
@@ -283,6 +284,7 @@ describe('FootballConsole', () => {
       render(
         <MemoryRouter>
           <FootballConsole
+            sportId="football"
             store={store}
             boardConnected={false}
             boardPath="/b"

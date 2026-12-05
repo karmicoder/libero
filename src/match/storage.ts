@@ -4,6 +4,8 @@
  * app works without it; a failed save only costs the resume prompt.
  */
 
+import { defaultStorage } from '../guardedStorage'
+
 /**
  * Bump when the persisted shape changes; backups of other versions are then
  * ignored. Version 1 (clock anchored to the wall clock) is still read.
@@ -18,14 +20,6 @@ export interface Backup<State> {
 }
 
 const keyFor = (sportId: string) => `libero:match:${sportId}`
-
-function defaultStorage(): Storage | undefined {
-  try {
-    return globalThis.localStorage
-  } catch {
-    return undefined
-  }
-}
 
 export function saveBackup(
   sportId: string,

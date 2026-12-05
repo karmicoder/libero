@@ -60,6 +60,19 @@ for (const colorScheme of ['dark', 'light'] as const) {
       const results = await new AxeBuilder({ page: board }).analyze()
       expect(results.violations).toEqual([])
     })
+
+    test('minimal board has no detectable accessibility violations', async ({
+      context,
+    }) => {
+      const console_ = await context.newPage()
+      await console_.goto('/match/volleyball')
+      await expect(console_.getByLabel('Home score')).toBeVisible()
+      const board = await context.newPage()
+      await board.goto('/match/volleyball/board?layout=minimal')
+      await expect(board.getByLabel('Home score')).toBeVisible()
+      const results = await new AxeBuilder({ page: board }).analyze()
+      expect(results.violations).toEqual([])
+    })
   })
 }
 
@@ -103,4 +116,41 @@ test('points, serve, set end and match win reach the board', async ({
   await expect(board.getByLabel('Home sets won')).toHaveText(/^2/)
   await expect(board.getByText('Home wins')).toBeVisible()
   await expect(console_.getByText('Home wins the match')).toBeVisible()
+})
+
+test('console picks, remembers and opens the minimal board layout', async ({
+  context,
+}) => {
+  const console_ = await context.newPage()
+  await console_.goto('/match/volleyball')
+  await expect(console_.getByLabel('Home score')).toBeVisible()
+  await point(console_, 'Home').click()
+
+  const layout = console_.getByRole('combobox', { name: 'Scoreboard layout' })
+  await layout.selectOption('minimal')
+  const open = console_.getByRole('link', { name: 'Open scoreboard' })
+  await expect(open).toHaveAttribute(
+    'href',
+    '/match/volleyball/board?layout=minimal',
+  )
+  expect(
+    await console_.evaluate(() =>
+      localStorage.getItem('libero:board-layout:volleyball'),
+    ),
+  ).toBe('minimal')
+
+  const [board] = await Promise.all([
+    console_.waitForEvent('popup'),
+    open.click(),
+  ])
+  await expect(board.getByLabel('Home score')).toHaveText('1')
+  // The minimal board drops the set column but keeps both teams' pips.
+  await expect(board.getByRole('region', { name: 'Set' })).toHaveCount(0)
+  await expect(board.getByRole('img', { name: /sets won/ })).toHaveCount(2)
+
+  await console_.reload()
+  await console_.getByRole('button', { name: 'Resume match' }).click()
+  await expect(
+    console_.getByRole('combobox', { name: 'Scoreboard layout' }),
+  ).toHaveValue('minimal')
 })

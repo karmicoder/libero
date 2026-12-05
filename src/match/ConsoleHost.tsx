@@ -74,6 +74,7 @@ export function ConsoleHost<State, Action, Message>({
   if (role === 'active') {
     return (
       <Console
+        sportId={sportId}
         store={store}
         boardConnected={boardConnected}
         boardPath={`/match/${sportId}/board`}

@@ -1,0 +1,43 @@
+/*
+ * The minimal volleyball board: two team columns and the bottom chrome. The
+ * team column itself is TeamScore; this file sets its sizes and where the
+ * serve dot sits (the serving side's outer edge, as in the canvas).
+ */
+
+.board {
+  --pad: calc(var(--u) * 56);
+  --name-size: calc(var(--u) * 64);
+  --score-size: calc(var(--u) * 384);
+  --score-weight: 600;
+  --label-size: calc(var(--u) * 26);
+  --pip-size: calc(var(--u) * 40);
+  --pip-stroke: calc(var(--u) * 4);
+  --pip-gap: calc(var(--u) * 20);
+  --sets-margin: calc(var(--u) * 24);
+  --serve-size: calc(var(--u) * 56);
+  --serve-top: calc(var(--u) * 300);
+  --serve-visitor-start: calc(var(--u) * 30);
+  --serve-home-start: calc(var(--u) * 1194);
+  --slot-height: calc(var(--u) * 100);
+  --slot-margin: 0;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) calc(var(--u) * 96)
+    minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: calc(var(--u) * 16);
+  align-items: center;
+  /* The artboard has no banner slot; the deeper top padding keeps the teams
+     over the same part of the stage while the bottom rows hold the banner
+     and the wordmark. */
+  padding: calc(var(--u) * 96) var(--pad) calc(var(--u) * 40);
+}
+
+.visitor {
+  grid-column: 1;
+}
+
+.home {
+  grid-column: 3;
+}
