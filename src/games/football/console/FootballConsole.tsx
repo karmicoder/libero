@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Link } from 'react-router'
 import { Icon } from '../../../icons/Icon'
 import {
   link,
   linkOff,
-  openInNew,
   redo as redoIcon,
   settings,
   undo as undoIcon,
 } from '../../../icons/paths'
 import type { ConsoleProps } from '../../../consoles/registry'
+import { ScoreboardMenu } from '../../../consoles/ScoreboardMenu'
 import { useDebouncedCommit } from '../../../match/useDebouncedCommit'
 import { useMatchState } from '../../../match/useMatchState'
 import { useUndoHotkeys } from '../../../match/useUndoHotkeys'
@@ -57,6 +56,7 @@ function useSpaceToggle(onToggle: () => void, enabled: boolean) {
 }
 
 export function FootballConsole({
+  sportId,
   store,
   boardConnected,
   boardPath,
@@ -259,16 +259,11 @@ export function FootballConsole({
           {boardConnected ? 'Board connected' : 'No board connected'}
         </p>
         <div className={styles.topActions}>
-          <Link
-            to={boardPath}
-            target="_blank"
-            rel="noopener"
-            className={styles.topButton}
-            aria-label="Open scoreboard"
-            title="Open scoreboard"
-          >
-            <Icon path={openInNew} decorative />
-          </Link>
+          <ScoreboardMenu
+            sportId={sportId}
+            boardPath={boardPath}
+            buttonClassName={styles.topButton}
+          />
           <button
             type="button"
             ref={settingsButton}

@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { registerBuiltinBoards } from '../../../boards/builtin'
 import { registerBuiltinEngines } from '../../../engines/builtin'
 import { EngineRegistry } from '../../../engines/registry'
 import { MatchStore } from '../../../match/MatchStore'
@@ -18,6 +19,7 @@ type Store = MatchStore<FootballState, FootballAction, FootballMessage>
 
 const registry = new EngineRegistry()
 registerBuiltinEngines(registry)
+registerBuiltinBoards()
 const engine = registry.get<
   FootballState,
   FootballAction,

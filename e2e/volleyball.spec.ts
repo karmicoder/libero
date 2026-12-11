@@ -126,31 +126,33 @@ test('console picks, remembers and opens the minimal board layout', async ({
   await expect(console_.getByLabel('Home score')).toBeVisible()
   await point(console_, 'Home').click()
 
-  const layout = console_.getByRole('combobox', { name: 'Scoreboard layout' })
-  await layout.selectOption('minimal')
-  const open = console_.getByRole('link', { name: 'Open scoreboard' })
-  await expect(open).toHaveAttribute(
-    'href',
-    '/match/volleyball/board?layout=minimal',
-  )
-  expect(
-    await console_.evaluate(() =>
-      localStorage.getItem('libero:board-layout:volleyball'),
-    ),
-  ).toBe('minimal')
+  const openFull = console_.getByRole('link', {
+    name: 'Open scoreboard · Full',
+  })
+  await expect(openFull).toHaveAttribute('href', '/match/volleyball/board')
 
+  await console_.getByRole('button', { name: 'Scoreboard layout' }).click()
   const [board] = await Promise.all([
     console_.waitForEvent('popup'),
-    open.click(),
+    console_.getByRole('menuitem', { name: 'Minimal' }).click(),
   ])
   await expect(board.getByLabel('Home score')).toHaveText('1')
   // The minimal board drops the set column but keeps both teams' pips.
   await expect(board.getByRole('region', { name: 'Set' })).toHaveCount(0)
   await expect(board.getByRole('img', { name: /sets won/ })).toHaveCount(2)
 
+  expect(
+    await console_.evaluate(() =>
+      localStorage.getItem('libero:board-layout:volleyball'),
+    ),
+  ).toBe('minimal')
+  await expect(
+    console_.getByRole('link', { name: 'Open scoreboard · Minimal' }),
+  ).toHaveAttribute('href', '/match/volleyball/board?layout=minimal')
+
   await console_.reload()
   await console_.getByRole('button', { name: 'Resume match' }).click()
   await expect(
-    console_.getByRole('combobox', { name: 'Scoreboard layout' }),
-  ).toHaveValue('minimal')
+    console_.getByRole('link', { name: 'Open scoreboard · Minimal' }),
+  ).toHaveAttribute('href', '/match/volleyball/board?layout=minimal')
 })

@@ -1,0 +1,69 @@
+/* A split button: the main segment opens the chosen layout, the arrow opens
+   the list of the others. The two segments share one outline. */
+.group {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+}
+
+.group > a,
+.group > button {
+  border-radius: 0;
+}
+
+.group > a {
+  border-start-start-radius: var(--radius-button);
+  border-end-start-radius: var(--radius-button);
+  border-inline-end: 0;
+}
+
+.group > button {
+  border-start-end-radius: var(--radius-button);
+  border-end-end-radius: var(--radius-button);
+  padding-inline: var(--space-2);
+}
+
+.label {
+  max-inline-size: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The arrow points up while the list is open. */
+.toggle svg {
+  transition: transform var(--duration-fast) var(--ease-enter);
+}
+
+.toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-end: 0;
+  z-index: 10;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--surface-tile);
+  border: var(--border-width) solid var(--border-tile-hover);
+  border-radius: var(--radius-button);
+}
+
+.item {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.item:hover {
+  background: var(--surface-tile-hover);
+}

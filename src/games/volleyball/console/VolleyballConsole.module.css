@@ -64,16 +64,6 @@
   transition: background var(--duration-fast);
 }
 
-.layoutSelect {
-  composes: topButton;
-  font: inherit;
-  font-weight: 700;
-}
-
-.layoutSelect:hover {
-  background: var(--surface-tile-hover);
-}
-
 .topButton:hover:not(:disabled) {
   background: var(--surface-tile-hover);
 }

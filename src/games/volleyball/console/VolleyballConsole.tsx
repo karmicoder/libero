@@ -1,22 +1,16 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Link } from 'react-router'
-import { boardRegistry, resolveLayout } from '../../../boards/registry'
 import { Icon } from '../../../icons/Icon'
 import {
   link,
   linkOff,
-  openInNew,
   redo as redoIcon,
   settings,
   undo as undoIcon,
 } from '../../../icons/paths'
 import { InHeader } from '../../../components/HeaderSlot'
-import {
-  loadLayoutChoice,
-  saveLayoutChoice,
-} from '../../../consoles/layoutPreference'
 import type { ConsoleProps } from '../../../consoles/registry'
+import { ScoreboardMenu } from '../../../consoles/ScoreboardMenu'
 import { useDebouncedCommit } from '../../../match/useDebouncedCommit'
 import { useMatchState } from '../../../match/useMatchState'
 import { monotonicNow } from '../../../match/useNow'
@@ -67,20 +61,6 @@ export function VolleyballConsole({
 }: ConsoleProps<VolleyballState, VolleyballAction, VolleyballMessage>) {
   const state = useMatchState(store)
   const { dispatch } = store
-
-  // The board layouts come from the registry; the console remembers which one
-  // the scorer last opened, so the link stays on it.
-  const layouts = useSyncExternalStore(boardRegistry.subscribe, () =>
-    boardRegistry.layouts(sportId),
-  )
-  const [layoutChoice, setLayoutChoice] = useState(() =>
-    loadLayoutChoice(sportId),
-  )
-  const chosenLayout = resolveLayout(layouts, layoutChoice)
-  const boardHref =
-    chosenLayout && layouts && chosenLayout.id !== layouts.defaultId
-      ? `${boardPath}?layout=${chosenLayout.id}`
-      : boardPath
 
   // −1 is a repeated-press nudge, so it is debounced; everything else is a
   // discrete event and dispatches at once, after flushing any pending −1.
@@ -201,35 +181,11 @@ export function VolleyballConsole({
           {boardConnected ? 'Board connected' : 'No board connected'}
         </p>
         <div className={styles.topActions}>
-          {layouts && layouts.layouts.length > 1 && chosenLayout && (
-            <select
-              className={styles.layoutSelect}
-              aria-label="Scoreboard layout"
-              title="Scoreboard layout"
-              value={chosenLayout.id}
-              onChange={(event) => {
-                const id = event.target.value
-                setLayoutChoice(id)
-                saveLayoutChoice(sportId, id)
-              }}
-            >
-              {layouts.layouts.map((layout) => (
-                <option key={layout.id} value={layout.id}>
-                  {layout.label}
-                </option>
-              ))}
-            </select>
-          )}
-          <Link
-            to={boardHref}
-            target="_blank"
-            rel="noopener"
-            className={styles.topButton}
-            aria-label="Open scoreboard"
-            title="Open scoreboard"
-          >
-            <Icon path={openInNew} decorative />
-          </Link>
+          <ScoreboardMenu
+            sportId={sportId}
+            boardPath={boardPath}
+            buttonClassName={styles.topButton}
+          />
           <button
             type="button"
             ref={settingsButton}
