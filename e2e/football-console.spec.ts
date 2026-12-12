@@ -50,6 +50,23 @@ test('score a goal, run the clock, and resume after a reload', async ({
   await expect(page.getByText('Paused')).toBeVisible()
 })
 
+test('the tab icon and title follow the clock', async ({ page }) => {
+  await page.goto('/match/football')
+  const icon = page.locator('link[rel~="icon"]')
+
+  // Before kick-off the clock is stopped: grey ball, Paused.
+  await expect(icon).toHaveAttribute('href', '/favicon-stopped.svg')
+  await expect(page).toHaveTitle('Libero · Paused')
+
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(icon).toHaveAttribute('href', '/favicon.svg')
+  await expect(page).toHaveTitle(/^Libero · \d{2}:\d{2}$/)
+
+  await page.getByRole('button', { name: 'Pause', exact: true }).click()
+  await expect(icon).toHaveAttribute('href', '/favicon-stopped.svg')
+  await expect(page).toHaveTitle('Libero · Paused')
+})
+
 test.describe('goal sheet', () => {
   const plus = (page: Page) =>
     page.getByRole('button', { name: 'Goal for Home', exact: true })

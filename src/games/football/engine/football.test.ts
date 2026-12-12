@@ -31,6 +31,11 @@ describe('start-clock', () => {
     expect(s.clock).toEqual({ baseSeconds: 0, runningSince: T0 })
   })
 
+  it('labels the running time for the tab title', () => {
+    const s = run(fresh(), { type: 'start-clock', at: T0 })
+    expect(footballEngine.clockTiming!.label!(s, T0 + 124_000)).toBe('02:04')
+  })
+
   it('does nothing when already running', () => {
     const running = run(fresh(), { type: 'start-clock', at: T0 })
     expect(run(running, { type: 'start-clock', at: T0 + 5000 })).toEqual(

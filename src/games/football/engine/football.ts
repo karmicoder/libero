@@ -1,6 +1,13 @@
 import type { GameEngine } from '../../../engines/types'
 import { cautionedNumbers } from '../cards'
-import { anchorClock, clockSeconds, foldClock, pauseClock } from '../clock'
+import {
+  anchorClock,
+  clockSeconds,
+  displayedSeconds,
+  foldClock,
+  formatClock,
+  pauseClock,
+} from '../clock'
 import {
   configProblems,
   defaultMatchConfig,
@@ -383,6 +390,7 @@ export const footballEngine: GameEngine<
   isState: isFootballState,
   clockTiming: {
     isRunning: (state) => state.clock.runningSince !== null,
+    label: (state, now) => formatClock(displayedSeconds(state.clock, now)),
     fold: foldClock,
     anchor: anchorClock,
     pause: pauseClock,

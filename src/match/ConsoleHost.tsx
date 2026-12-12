@@ -13,6 +13,7 @@ import { ConsoleLink } from '../sync/ConsoleLink'
 import type { ChannelOpener } from '../sync/types'
 import styles from './ConsoleHost.module.css'
 import type { MatchStore } from './MatchStore'
+import { useClockFavicon } from './useClockFavicon'
 import { monotonicNow } from './useNow'
 
 interface Props<State, Action, Message> {
@@ -65,6 +66,9 @@ export function ConsoleHost<State, Action, Message>({
       link.stop()
     }
   }, [link, store, outgoing])
+
+  // The tab follows this window's copy of the clock, like the console does.
+  useClockFavicon(store, timing)
 
   const { role, boardConnected } = useSyncExternalStore(
     link.subscribe,
