@@ -11,6 +11,7 @@ import { BoardLink } from '../sync/BoardLink'
 import { openBroadcastChannel } from '../sync/broadcastChannel'
 import type { ChannelOpener } from '../sync/types'
 import styles from './BoardHost.module.css'
+import { useClockFavicon } from './useClockFavicon'
 import { monotonicNow } from './useNow'
 
 interface Props<State, Notice> {
@@ -50,6 +51,8 @@ export function BoardHost<State, Notice>({
 
   const state = useSyncExternalStore(link.subscribe, link.getState)
   const { connected } = useSyncExternalStore(link.subscribe, link.getStatus)
+  // Boards show the same snapshot; their tab follows the clock too.
+  useClockFavicon(link, timing)
 
   if (state === null) {
     return (

@@ -4,7 +4,9 @@
     .l { fill: #fff }
     .dot { fill: #4a78ff }
     @media (prefers-color-scheme: light) {
-      .tile { stroke: none }
+      .tile { fill: #f4f2ec; stroke: #cfcabb }
+      .l { fill: #15181e }
+      .dot { fill: #1f4fe0 }
     }
   </style>
   <rect class="tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="14"/>

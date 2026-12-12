@@ -28,6 +28,11 @@ export interface GameEngine<State, Action, Message, Config = unknown> {
  */
 export interface ClockTiming<State> {
   isRunning(state: State): boolean
+  /**
+   * The clock's display text at `now` (e.g. `12:04`), for window chrome such
+   * as the tab title. Optional: a sport without a clock has none.
+   */
+  label?(state: State, now: number): string
   /** Elapsed time folded in, so the state carries no sender-local anchor. */
   fold(state: State, now: number): State
   /** Re-anchors a running clock to this window's `now`. */
