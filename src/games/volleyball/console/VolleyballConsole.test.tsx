@@ -495,9 +495,7 @@ describe('VolleyballConsole', () => {
           .map((item) => item.textContent),
       ).toEqual(['Minimal'])
 
-      await user.click(
-        within(menu).getByRole('menuitem', { name: 'Minimal' }),
-      )
+      await user.click(within(menu).getByRole('menuitem', { name: 'Minimal' }))
       expect(localStorage.getItem('libero:board-layout:volleyball')).toBe(
         'minimal',
       )

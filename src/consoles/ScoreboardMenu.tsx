@@ -25,11 +25,7 @@ interface Props {
  * button: the main segment opens the chosen layout, the arrow lists the rest.
  * With one layout it is the plain link, exactly as before.
  */
-export function ScoreboardMenu({
-  sportId,
-  boardPath,
-  buttonClassName,
-}: Props) {
+export function ScoreboardMenu({ sportId, boardPath, buttonClassName }: Props) {
   const layouts = useSyncExternalStore(boardRegistry.subscribe, () =>
     boardRegistry.layouts(sportId),
   )
